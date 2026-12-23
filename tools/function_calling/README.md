@@ -1,10 +1,11 @@
 # Function Calling
 
-[function_calling.py](function_calling.py) gives the model two Python
-functions, `get_order_status` and `get_stock_level`, backed by made-up data. The
-model never runs code itself: it asks for a function by name with JSON
-arguments, the script runs it, and the result goes back so the model can write
-the answer.
+[function_calling.py](function_calling.py) gives the model one Python function,
+`get_order_status`, backed by made-up data. The model never runs code itself:
+
+1. The script sends your question and a description of the function.
+2. The model asks for the function with JSON arguments, and the script runs it.
+3. The script sends the result back, and the model writes the answer.
 
 ## Prerequisites
 
@@ -31,30 +32,25 @@ From the repository root:
 python tools/function_calling/function_calling.py
 ```
 
-Type questions at the `you >` prompt, for example:
+Type questions at the `>` prompt, for example:
 
 ```
-Where is order GL-1001? Is the Trailblazer tent in stock?
+Where is order GL-1001?
 ```
 
-Each function call is printed, such as
-`[function] get_order_status({"order_id":"GL-1001"})`, so you can see the
-exchange. Follow-up questions remember earlier ones. Type `reset` to start over
-or `quit` to exit.
-
-## Add your own function
-
-1. Write a Python function that returns a dict.
-2. Add it to `FUNCTIONS`, which maps names to functions.
-3. Describe it in `TOOLS` with a JSON schema. The model only sees this
-   description, so make it clear.
+The sample orders are `GL-1001` and `GL-1002`. The script prints each function
+call, such as `get_order_status({"order_id":"GL-1001"})`, followed by the
+answer. If the model doesn't need the function, only its reply is printed.
+Follow-up questions remember earlier ones. Type `quit` or press Enter on an empty
+line to stop.
 
 ## Notes
 
 - Function calling adds no charges beyond normal token usage.
-- Errors, including unknown functions or bad arguments, are returned to the
-  model as results so it can explain or retry.
-- One question can trigger at most five rounds of function calls.
+- To keep the example short, it handles one round of calls to one function per
+  question and has no error handling. An app with several functions should pick
+  the function by `item.name`, and repeat steps 2 and 3 while the model keeps
+  asking.
 
 ## Learn more
 
