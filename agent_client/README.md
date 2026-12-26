@@ -17,7 +17,8 @@ with `Missed model deployment`.
 
 ## Prerequisites
 
-- A prompt agent created in your Foundry project, for example in the portal.
+- A prompt agent in your Foundry project, created in the portal or with the
+  [prompt_agent](../prompt_agent) sample.
 - Python 3.9 or later and the Azure CLI.
 - Access to the Foundry project for the identity you sign in with. Sign-in must
   be allowed to use the project endpoint.
@@ -66,6 +67,8 @@ Follow-up questions remember earlier ones because they share a conversation.
   continue.
 - To change the agent's behavior, edit the agent in Foundry. Changing this
   script does not change its instructions or tools.
+- To create or update the agent from code before connecting, use
+  [prompt_agent](../prompt_agent).
 
 ## Learn more
 

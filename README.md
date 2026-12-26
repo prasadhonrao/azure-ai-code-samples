@@ -7,7 +7,8 @@ Code samples for building with Microsoft Foundry.
 | Sample | Description |
 | --- | --- |
 | [chat_client](chat_client) | A minimal multi-turn chat client using the Responses API. |
-| [agent_client](agent_client) | A client that talks to a saved Foundry agent by name. |
+| [prompt_agent](prompt_agent) | Creates a Foundry prompt agent in code, then chats with it. |
+| [agent_client](agent_client) | Talks to an already-saved Foundry agent by name. |
 
 ### Tools
 
