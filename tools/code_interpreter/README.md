@@ -1,44 +1,52 @@
-# Code Interpreter
+# Code interpreter
 
-[code_interpreter.py](code_interpreter.py) asks a deployed model to write and
-run Python in a Foundry-managed sandbox. It prints the Python the model
-generated and its final answer.
+Let the model write Python and run it in a sandbox in Azure. This suits
+calculations and data analysis, where running code is more reliable than having
+the model work out the answer itself.
 
-## Prerequisites
+## Scripts
 
-- A Foundry resource with a model deployment that supports the Responses API
-  and Code Interpreter in your region.
-- Python 3.9 or later and the Azure CLI.
-- The Azure AI User or Cognitive Services OpenAI User role on the Foundry
-  resource.
+| Script                               | What it shows                                               |
+| ------------------------------------ | ----------------------------------------------------------- |
+| [openai_sdk.py](openai_sdk.py)       | Sends the tool with each request.                           |
+| [foundry_agent.py](foundry_agent.py) | Saves the tool in an agent called `code-interpreter-agent`. |
 
-## Setup
+Both print the Python that was run, then the answer.
 
-From the repository root:
+## Set up
 
-1. Install dependencies: `pip install -r chat_client/requirements.txt`.
-2. Copy `.env.example` to `.env` and set:
-   - `FOUNDRY_OPENAI_ENDPOINT`: your resource's OpenAI-compatible endpoint,
-     ending in `/openai/v1/`.
-   - `MODEL_DEPLOYMENT_NAME`: your deployment name (not the model name).
-3. Sign in with `az login`.
+From this folder:
+
+```
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Then set these values in `.env`:
+
+| Variable                   | Used by            | Value                                                                  |
+| -------------------------- | ------------------ | ---------------------------------------------------------------------- |
+| `MODEL_DEPLOYMENT_NAME`    | Both               | Your deployment name, not the model name.                              |
+| `FOUNDRY_OPENAI_ENDPOINT`  | `openai_sdk.py`    | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `FOUNDRY_API_KEY`          | `openai_sdk.py`    | Optional. Without it, the script uses Entra ID.                        |
+| `FOUNDRY_PROJECT_ENDPOINT` | `foundry_agent.py` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+
+Run `az login` unless you only use `openai_sdk.py` with an API key. See the
+[main README](../../README.md#prerequisites) for prerequisites and roles.
 
 ## Run
 
 ```
-python tools/code_interpreter/code_interpreter.py
+python openai_sdk.py
+python foundry_agent.py
 ```
 
-The sample asks for the mean and median of a short list of numbers. Edit the
-`input` text in the script to try your own calculation.
+Try: _Use Python to find the mean and median of [12, 19, 23, 25, 30, 42, 55]._
+Type `exit` to quit.
 
-## Notes
+## Good to know
 
-- Code Interpreter sessions incur charges beyond token usage.
-- The sample exits with a message if the model answers without running code.
-  Rerun it, or make the prompt explicitly ask to use Python.
-
-## Learn more
-
-- [Code Interpreter with Foundry agents](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter)
-- [Responses API](https://learn.microsoft.com/azure/foundry/openai/how-to/responses)
+- Code interpreter is billed in addition to token usage.
+- The code runs in Azure, not on your computer.
+- Each run of `foundry_agent.py` adds a new version of the agent, which stays in
+  your project after the script ends.

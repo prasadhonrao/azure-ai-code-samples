@@ -1,56 +1,54 @@
-# File Search
+# File search
 
-[file_search.py](file_search.py) uploads every file in [policies](policies) to a
-vector store, then lets you type questions and answers them from those files. It
-shows which file each answer came from.
+Answer questions from your own documents. The scripts upload the files in
+[policies](policies) to a vector store, and the model searches it for answers.
 
-## Prerequisites
+## Scripts
 
-- A Foundry resource with a model deployment that supports the Responses API
-  and file search.
-- Python 3.9 or later and the Azure CLI.
-- The Azure AI User or Cognitive Services OpenAI User role on the Foundry
-  resource, with permission to upload files and create vector stores.
+| Script                               | What it shows                                          |
+| ------------------------------------ | ------------------------------------------------------ |
+| [openai_sdk.py](openai_sdk.py)       | Sends the tool with each request.                      |
+| [foundry_agent.py](foundry_agent.py) | Saves the tool in an agent called `file-search-agent`. |
 
-## Setup
+## Set up
 
-From the repository root:
+From this folder:
 
-1. Install dependencies: `pip install -r chat_client/requirements.txt`.
-2. Copy `.env.example` to `.env` and set:
-   - `FOUNDRY_OPENAI_ENDPOINT`: your resource's OpenAI-compatible endpoint,
-     ending in `/openai/v1/`.
-   - `MODEL_DEPLOYMENT_NAME`: your deployment name (not the model name).
-3. Sign in with `az login`.
+```
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Then set these values in `.env`:
+
+| Variable                   | Used by            | Value                                                                  |
+| -------------------------- | ------------------ | ---------------------------------------------------------------------- |
+| `MODEL_DEPLOYMENT_NAME`    | Both               | Your deployment name, not the model name.                              |
+| `FOUNDRY_OPENAI_ENDPOINT`  | `openai_sdk.py`    | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `FOUNDRY_API_KEY`          | `openai_sdk.py`    | Optional. Without it, the script uses Entra ID.                        |
+| `FOUNDRY_PROJECT_ENDPOINT` | `foundry_agent.py` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+
+Run `az login` unless you only use `openai_sdk.py` with an API key. See the
+[main README](../../README.md#prerequisites) for prerequisites and roles.
 
 ## Run
 
 ```
-python tools/file_search/file_search.py
+python openai_sdk.py
+python foundry_agent.py
 ```
 
-Type a question at the `you >` prompt, for example:
-
-```
-How long do I have to return a Summit X2 backpack?
-```
-
-Type `quit` to exit. Each question is answered independently, so follow-ups do
-not remember earlier questions.
+Try: _How long do I have to return a Summit X2 backpack?_ The sample policy says 45
+days. Type `exit` to quit.
 
 ## Use your own documents
 
-Add files to the [policies](policies) folder before running. The sample
-uploads all of them. See the Microsoft documentation for supported file types.
+Add files to the `policies` folder. Every file in it is uploaded to Azure each time
+you run a script, so keep anything else out of it.
 
-## Notes
+## Good to know
 
-- When you quit, the sample deletes the vector store and the files it uploaded.
-  If it is killed abruptly, delete leftover vector stores and files in the
-  Foundry portal.
-- `sources > none` means the answer was not drawn from your files.
-- File search incurs charges beyond token usage.
-
-## Learn more
-
-- [File search tool](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search)
+- File search is billed in addition to token usage.
+- Type `exit` rather than closing the terminal. The scripts then delete the vector
+  store and uploaded files, and `foundry_agent.py` also deletes the agent version
+  it created.

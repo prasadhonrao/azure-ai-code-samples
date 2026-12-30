@@ -1,57 +1,55 @@
-# Function Calling
+# Function calling
 
-[function_calling.py](function_calling.py) gives the model one Python function,
-`get_order_status`, backed by made-up data. The model never runs code itself:
+Let the model use your own Python code. The model decides when it needs a function
+and with which arguments, your script runs it, and the model uses the result in its
+answer.
 
-1. The script sends your question and a description of the function.
-2. The model asks for the function with JSON arguments, and the script runs it.
-3. The script sends the result back, and the model writes the answer.
+## Scripts
 
-## Prerequisites
+| Script                               | What it shows                                                               |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| [openai_sdk.py](openai_sdk.py)       | Sends the function description with each request.                           |
+| [foundry_agent.py](foundry_agent.py) | Saves the function description in an agent called `function-calling-agent`. |
 
-- A Foundry resource with a model deployment that supports the Responses API
-  and function calling.
-- Python 3.9 or later and the Azure CLI.
-- The Azure AI User or Cognitive Services OpenAI User role on the Foundry
-  resource.
+Both use `get_order_status`, which looks up made-up orders `GL-1001` and `GL-1002`.
 
-## Setup
+## Set up
 
-From the repository root:
+From this folder:
 
-1. Install dependencies: `pip install -r chat_client/requirements.txt`.
-2. Copy `.env.example` to `.env` and set:
-   - `FOUNDRY_OPENAI_ENDPOINT`: your resource's OpenAI-compatible endpoint,
-     ending in `/openai/v1/`.
-   - `MODEL_DEPLOYMENT_NAME`: your deployment name (not the model name).
-3. Sign in with `az login`.
+```
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Then set these values in `.env`:
+
+| Variable                   | Used by            | Value                                                                  |
+| -------------------------- | ------------------ | ---------------------------------------------------------------------- |
+| `MODEL_DEPLOYMENT_NAME`    | Both               | Your deployment name, not the model name.                              |
+| `FOUNDRY_OPENAI_ENDPOINT`  | `openai_sdk.py`    | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `FOUNDRY_API_KEY`          | `openai_sdk.py`    | Optional. Without it, the script uses Entra ID.                        |
+| `FOUNDRY_PROJECT_ENDPOINT` | `foundry_agent.py` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+
+Run `az login` unless you only use `openai_sdk.py` with an API key. See the
+[main README](../../README.md#prerequisites) for prerequisites and roles.
 
 ## Run
 
 ```
-python tools/function_calling/function_calling.py
+python openai_sdk.py
+python foundry_agent.py
 ```
 
-Type questions at the `>` prompt, for example:
+Try: _Where is order GL-1001?_ Type `exit` to quit.
 
-```
-Where is order GL-1001?
-```
+## Good to know
 
-The sample orders are `GL-1001` and `GL-1002`. The script prints each function
-call, such as `get_order_status({"order_id":"GL-1001"})`, followed by the
-answer. If the model doesn't need the function, only its reply is printed.
-Follow-up questions remember earlier ones. Type `quit` or press Enter on an empty
-line to stop.
-
-## Notes
-
-- Function calling adds no charges beyond normal token usage.
-- To keep the example short, it handles one round of calls to one function per
-  question and has no error handling. An app with several functions should pick
-  the function by `item.name`, and repeat steps 2 and 3 while the model keeps
-  asking.
-
-## Learn more
-
-- [Function calling in the Responses API](https://learn.microsoft.com/azure/foundry/openai/how-to/responses#function-calling)
+- The function runs on your computer. The model only sees its description and the
+  result you send back.
+- The model chooses the arguments, so validate them before using them in real code,
+  such as a database query.
+- To add a function, write it, describe it in the tools, and call it by name. The
+  scripts currently assume every call is for `get_order_status`.
+- Each run of `foundry_agent.py` adds a new version of the agent, which stays in
+  your project after the script ends.

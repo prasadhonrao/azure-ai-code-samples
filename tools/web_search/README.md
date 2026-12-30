@@ -1,47 +1,52 @@
-# Web Search
+# Web search
 
-[web_search.py](web_search.py) uses the `web_search` tool to ground an answer in
-current information from the public web. It prints the answer and the URLs the
-model cited.
+Answer questions from current web results, with links to the sources. This suits
+recent topics that the model wasn't trained on.
 
-## Prerequisites
+## Scripts
 
-- A Foundry resource with a model deployment that supports the Responses API
-  and web search.
-- Python 3.9 or later and the Azure CLI.
-- The Azure AI User or Cognitive Services OpenAI User role on the Foundry
-  resource.
-- Web search must not be blocked at the subscription level. If requests fail
-  after you enable it, ask an administrator to check the policy.
+| Script                               | What it shows                                         |
+| ------------------------------------ | ----------------------------------------------------- |
+| [openai_sdk.py](openai_sdk.py)       | Sends the tool with each request.                     |
+| [foundry_agent.py](foundry_agent.py) | Saves the tool in an agent called `web-search-agent`. |
 
-## Setup
+Both print the answer, then its sources if there are any.
 
-From the repository root:
+## Set up
 
-1. Install dependencies: `pip install -r chat_client/requirements.txt`.
-2. Copy `.env.example` to `.env` and set:
-   - `FOUNDRY_OPENAI_ENDPOINT`: your resource's OpenAI-compatible endpoint,
-     ending in `/openai/v1/`.
-   - `MODEL_DEPLOYMENT_NAME`: your deployment name (not the model name).
-3. Sign in with `az login`.
+From this folder:
+
+```
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Then set these values in `.env`:
+
+| Variable                   | Used by            | Value                                                                  |
+| -------------------------- | ------------------ | ---------------------------------------------------------------------- |
+| `MODEL_DEPLOYMENT_NAME`    | Both               | Your deployment name, not the model name.                              |
+| `FOUNDRY_OPENAI_ENDPOINT`  | `openai_sdk.py`    | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `FOUNDRY_API_KEY`          | `openai_sdk.py`    | Optional. Without it, the script uses Entra ID.                        |
+| `FOUNDRY_PROJECT_ENDPOINT` | `foundry_agent.py` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+
+Run `az login` unless you only use `openai_sdk.py` with an API key. See the
+[main README](../../README.md#prerequisites) for prerequisites and roles.
 
 ## Run
 
 ```
-python tools/web_search/web_search.py
+python openai_sdk.py
+python foundry_agent.py
 ```
 
-The sample asks for recent developments in renewable energy. Edit the `input`
-text in the script to search for something else.
+Try: _Summarize three recent developments in renewable energy._ Type `exit` to quit.
 
-## Notes
+## Good to know
 
-- Web search can incur charges, and data may be sent outside the Azure
-  compliance boundary. Do not put sensitive information in prompts.
-- Treat search results as untrusted input before using them elsewhere.
-- If no sources are listed, the model did not cite any. Ask for a topic that
-  needs current information.
-
-## Learn more
-
-- [Web search with the Responses API](https://learn.microsoft.com/azure/foundry/openai/how-to/web-search)
+- Searches can incur charges in addition to token usage.
+- Searches can send data outside Azure's compliance boundary, so don't include
+  confidential information in your prompts.
+- Web search depends on your model and region.
+- Each run of `foundry_agent.py` adds a new version of the agent, which stays in
+  your project after the script ends.
