@@ -1,9 +1,9 @@
-Zynsys Returns and Warranty Policy
+Zynsys IT Hardware Returns and Warranty Policy
 
-Summit X2 backpack
-- Returns are accepted within 45 days of purchase.
-- The backpack carries a 7-year warranty.
+Zynsys ProBook X2 laptop
+- Returns are accepted within 30 days of purchase.
+- The laptop carries a 2-year limited hardware warranty.
 
-Trailblazer tent
-- Returns are accepted within 90 days of purchase.
-- The tent carries a 2-year warranty.
+Zynsys SecureEdge router
+- Returns are accepted within 30 days of purchase.
+- The router carries a 3-year limited hardware warranty.

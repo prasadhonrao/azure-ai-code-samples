@@ -54,7 +54,7 @@ files = [
 try:
     # Chat until the user types 'exit'; the model searches the store.
     previous_response_id = None
-    print("Try: How long do I have to return a Summit X2 backpack? (type 'exit' to quit)")
+    print("Try: How long do I have to return a Zynsys ProBook X2 laptop? (type 'exit' to quit)")
     while (prompt := input("\nYou: ").strip()).lower() != "exit":
         if not prompt:
             continue

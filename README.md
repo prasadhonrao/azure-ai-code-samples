@@ -70,7 +70,8 @@ server built with Flask, running in another terminal.
    - `FOUNDRY_PROJECT_ENDPOINT`:
      `https://<resource>.services.ai.azure.com/api/projects/<project-name>`.
    - `FOUNDRY_API_KEY` (optional): see [Authentication](#authentication).
-   - `FOUNDRY_AGENT_NAME` (optional): the agent name.
+   - `FOUNDRY_AGENT_NAME`: the agent to create or call. Use a different name for
+     each project, or they add versions to the same agent.
 
    Scripts use the nearest `.env`, looking in their own folder and then in the
    folders above it.

@@ -20,6 +20,7 @@ logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
+foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 
 # The function your code runs.
@@ -50,7 +51,7 @@ project = AIProjectClient(
 
 # Save an agent with the function in its definition.
 agent = project.agents.create_version(
-    agent_name="function-calling-agent",
+    agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
         instructions="Use get_order_status to answer questions about orders.",

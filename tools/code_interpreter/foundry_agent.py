@@ -23,6 +23,7 @@ logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
+foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 # Create the AIProjectClient to interact with the Foundry project.
 project = AIProjectClient(
@@ -33,7 +34,7 @@ project = AIProjectClient(
 
 # Save an agent with the code interpreter tool (or add a new version).
 agent = project.agents.create_version(
-    agent_name="code-interpreter-agent",
+    agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
         instructions="Use Python for calculations.",

@@ -21,7 +21,7 @@ logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
-foundry_agent_name = os.getenv("FOUNDRY_AGENT_NAME", "zynsys-support-agent")
+foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 # Create the AIProjectClient to interact with the Foundry project.
 project = AIProjectClient(

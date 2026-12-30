@@ -22,11 +22,11 @@ az login
 
 Then set these values in `.env`:
 
-| Variable                   | Value                                                                         |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| `FOUNDRY_PROJECT_ENDPOINT` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>`        |
-| `MODEL_DEPLOYMENT_NAME`    | Your deployment name, not the model name. Only `create_agent.py` uses it.     |
-| `FOUNDRY_AGENT_NAME`       | Optional. The agent to create or call. The default is `zynsys-support-agent`. |
+| Variable                   | Value                                                                     |
+| -------------------------- | ------------------------------------------------------------------------- |
+| `FOUNDRY_PROJECT_ENDPOINT` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>`    |
+| `MODEL_DEPLOYMENT_NAME`    | Your deployment name, not the model name. Only `create_agent.py` uses it. |
+| `FOUNDRY_AGENT_NAME`       | The agent to create or call.                                              |
 
 See the [main README](../README.md#prerequisites) for prerequisites and roles.
 

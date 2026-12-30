@@ -22,6 +22,7 @@ logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
+foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 # Create the AIProjectClient to interact with the Foundry project.
 project = AIProjectClient(
@@ -42,7 +43,7 @@ files = [
 
 # Save an agent that searches that store.
 agent = project.agents.create_version(
-    agent_name="file-search-agent",
+    agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
         instructions="Answer from the policy documents.",
@@ -55,7 +56,7 @@ client = project.get_openai_client(agent_name=agent.name)
 try:
     # Chat until the user types 'exit'. The response ID carries the conversation.
     previous_response_id = None
-    print("Try: How long do I have to return a Summit X2 backpack? (type 'exit' to quit)")
+    print("Try: How long do I have to return a Zynsys ProBook X2 laptop? (type 'exit' to quit)")
     while (prompt := input("\nYou: ").strip()).lower() != "exit":
         if not prompt:
             continue
