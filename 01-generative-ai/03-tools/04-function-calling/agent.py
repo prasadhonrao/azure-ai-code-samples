@@ -1,6 +1,6 @@
 """An agent asks for a function and this script runs it.
 
-Run: python 01-generative-ai/03-tools/04-function-calling/function_calling_agent.py
+Run: python 01-generative-ai/03-tools/04-function-calling/agent.py
 """
 
 import json

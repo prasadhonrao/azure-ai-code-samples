@@ -1,8 +1,8 @@
-"""Answer from current web results, with citations.
+"""Answer questions using the public Microsoft Learn MCP server.
 
-Searches can incur charges and send data outside Azure's compliance boundary.
+Azure runs the tool calls. Don't send secrets: they can reach the server.
 
-Run: python 01-generative-ai/03-tools/02-web-search/web_search_model.py
+Run: python 01-generative-ai/04-mcp/01-remote/model.py
 """
 
 import os
@@ -23,34 +23,32 @@ token_provider = get_bearer_token_provider(
 )
 client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provider)
 
+# Azure connects to the MCP server and runs its tools.
+tools = [
+    {
+        "type": "mcp",
+        "server_label": "microsoft_learn",
+        "server_url": "https://learn.microsoft.com/api/mcp",
+        "allowed_tools": ["microsoft_docs_search", "microsoft_docs_fetch"],
+        # Only auto-approve servers you trust.
+        "require_approval": "never",
+    }
+]
+
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
 print(
-    "Try: Summarize three recent developments in cloud security."
+    "Try: How do Azure Functions managed identities work? Include source links."
     " (type 'exit' to quit)"
 )
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
         continue
-    # The web search tool is attached to each request.
     response = client.responses.create(
         model=model_deployment_name,
         input=prompt,
-        tools=[{"type": "web_search"}],
+        tools=tools,
         previous_response_id=previous_response_id,
     )
     previous_response_id = response.id
     print(response.output_text)
-
-    # Citations are attached to the answer text.
-    citations = [
-        citation
-        for item in response.output
-        if item.type == "message"
-        for part in item.content
-        for citation in part.annotations
-    ]
-    if citations:
-        print("\nSources:")
-        for citation in citations:
-            print(f"- {citation.title}: {citation.url}")

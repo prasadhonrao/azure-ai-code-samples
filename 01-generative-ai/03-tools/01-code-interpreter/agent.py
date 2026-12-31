@@ -1,6 +1,6 @@
 """An agent with the code interpreter tool. Billed beyond token usage.
 
-Run: python 01-generative-ai/03-tools/01-code-interpreter/code_interpreter_agent.py
+Run: python 01-generative-ai/03-tools/01-code-interpreter/agent.py
 """
 
 import os

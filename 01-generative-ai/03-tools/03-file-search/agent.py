@@ -2,7 +2,7 @@
 
 File search is billed beyond token usage.
 
-Run: python 01-generative-ai/03-tools/03-file-search/file_search_agent.py
+Run: python 01-generative-ai/03-tools/03-file-search/agent.py
 """
 
 import os

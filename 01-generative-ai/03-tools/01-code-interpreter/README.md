@@ -6,10 +6,10 @@ the model work out the answer itself.
 
 ## Scripts
 
-| Script                                                 | Calls    | What it shows                     |
-| ------------------------------------------------------ | -------- | --------------------------------- |
-| [code_interpreter_model.py](code_interpreter_model.py) | A model  | Sends the tool with each request. |
-| [code_interpreter_agent.py](code_interpreter_agent.py) | An agent | Saves the tool in an agent.       |
+| Script               | Calls    | What it shows                     |
+| -------------------- | -------- | --------------------------------- |
+| [model.py](model.py) | A model  | Sends the tool with each request. |
+| [agent.py](agent.py) | An agent | Saves the tool in an agent.       |
 
 ## Set up
 
@@ -22,15 +22,15 @@ cp .env.example .env
 
 Then set the values in `.env` for the script you want to run:
 
-| Script                      | Variable                | Value                                                                  |
-| --------------------------- | ----------------------- | ---------------------------------------------------------------------- |
-| `code_interpreter_agent.py` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
-| `code_interpreter_model.py` | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
-| `code_interpreter_model.py` | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
-| Both                        | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
-| `code_interpreter_agent.py` | `FOUNDRY_AGENT_NAME`    | A name for the agent it creates.                                       |
+| Script     | Variable                | Value                                                                  |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- |
+| `agent.py` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+| `model.py` | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `model.py` | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
+| Both       | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
+| `agent.py` | `FOUNDRY_AGENT_NAME`    | A name for the agent it creates.                                       |
 
-Run `az login`, unless you only run `code_interpreter_model.py` with an API key. See the
+Run `az login`, unless you only run `model.py` with an API key. See the
 [main README](../../../README.md#prerequisites) for prerequisites and roles.
 
 ## Run
@@ -38,8 +38,8 @@ Run `az login`, unless you only run `code_interpreter_model.py` with an API key.
 Run either script:
 
 ```
-python code_interpreter_model.py
-python code_interpreter_agent.py
+python model.py
+python agent.py
 ```
 
 Both print the Python that was run, then the answer.
@@ -51,6 +51,6 @@ Type `exit` to quit.
 
 - Code interpreter is billed in addition to token usage.
 - The code runs in Azure, not on your computer.
-- Each run of `code_interpreter_agent.py` adds a new version of the agent, which stays in your
+- Each run of `agent.py` adds a new version of the agent, which stays in your
   project after the script ends.
-- Agents don't accept API keys, so `code_interpreter_agent.py` always uses Entra ID.
+- Agents don't accept API keys, so `agent.py` always uses Entra ID.

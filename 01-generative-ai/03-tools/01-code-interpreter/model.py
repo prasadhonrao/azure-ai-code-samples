@@ -1,6 +1,6 @@
 """The model writes and runs Python in a sandbox. Billed beyond token usage.
 
-Run: python 01-generative-ai/03-tools/01-code-interpreter/code_interpreter_model.py
+Run: python 01-generative-ai/03-tools/01-code-interpreter/model.py
 """
 
 import os

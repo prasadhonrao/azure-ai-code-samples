@@ -2,7 +2,7 @@
 
 Searches can incur charges and send data outside Azure's compliance boundary.
 
-Run: python 01-generative-ai/03-tools/02-web-search/web_search_agent.py
+Run: python 01-generative-ai/03-tools/02-web-search/agent.py
 """
 
 import os

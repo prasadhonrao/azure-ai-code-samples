@@ -2,7 +2,7 @@
 
 Run, in two terminals:
     python 01-generative-ai/04-mcp/02-local/server/server.py
-    python 01-generative-ai/04-mcp/02-local/local_mcp_agent.py
+    python 01-generative-ai/04-mcp/02-local/agent.py
 """
 
 import asyncio

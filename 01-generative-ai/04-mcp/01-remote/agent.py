@@ -2,7 +2,7 @@
 
 Azure runs the tool calls. Don't send secrets: they can reach the server.
 
-Run: python 01-generative-ai/04-mcp/01-remote/remote_mcp_agent.py
+Run: python 01-generative-ai/04-mcp/01-remote/agent.py
 """
 
 import os

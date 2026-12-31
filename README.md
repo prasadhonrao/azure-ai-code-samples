@@ -16,24 +16,26 @@ Topics are grouped by AI-103 skill area and numbered in the order to follow them
 | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [01-model-calls](01-generative-ai/01-model-calls/README.md)                             | Chat with a model, with the Responses and Chat Completions APIs. | [responses.py](01-generative-ai/01-model-calls/responses.py), [responses_async.py](01-generative-ai/01-model-calls/responses_async.py), [chat_completions.py](01-generative-ai/01-model-calls/chat_completions.py), [responses_project_endpoint.py](01-generative-ai/01-model-calls/responses_project_endpoint.py), [responses_foundry_sdk.py](01-generative-ai/01-model-calls/responses_foundry_sdk.py) |                                                                                                                          |
 | [02-agents](01-generative-ai/02-agents/README.md)                                       | Create an agent, then call it by name.                           |                                                                                                                                                                                                                                                                                                                                                                                                          | [create_agent.py](01-generative-ai/02-agents/create_agent.py), [call_agent.py](01-generative-ai/02-agents/call_agent.py) |
-| [03-tools/01-code-interpreter](01-generative-ai/03-tools/01-code-interpreter/README.md) | Let the model write and run Python in a sandbox.                 | [code_interpreter_model.py](01-generative-ai/03-tools/01-code-interpreter/code_interpreter_model.py)                                                                                                                                                                                                                                                                                                     | [code_interpreter_agent.py](01-generative-ai/03-tools/01-code-interpreter/code_interpreter_agent.py)                     |
-| [03-tools/02-web-search](01-generative-ai/03-tools/02-web-search/README.md)             | Answer from current web results, with citations.                 | [web_search_model.py](01-generative-ai/03-tools/02-web-search/web_search_model.py)                                                                                                                                                                                                                                                                                                                       | [web_search_agent.py](01-generative-ai/03-tools/02-web-search/web_search_agent.py)                                       |
-| [03-tools/03-file-search](01-generative-ai/03-tools/03-file-search/README.md)           | Answer from your own documents.                                  | [file_search_model.py](01-generative-ai/03-tools/03-file-search/file_search_model.py)                                                                                                                                                                                                                                                                                                                    | [file_search_agent.py](01-generative-ai/03-tools/03-file-search/file_search_agent.py)                                    |
-| [03-tools/04-function-calling](01-generative-ai/03-tools/04-function-calling/README.md) | Let the model call your Python function.                         | [function_calling_model.py](01-generative-ai/03-tools/04-function-calling/function_calling_model.py)                                                                                                                                                                                                                                                                                                     | [function_calling_agent.py](01-generative-ai/03-tools/04-function-calling/function_calling_agent.py)                     |
-| [04-mcp/01-remote](01-generative-ai/04-mcp/01-remote/README.md)                         | Use tools from a public MCP server.                              | [remote_mcp_model.py](01-generative-ai/04-mcp/01-remote/remote_mcp_model.py)                                                                                                                                                                                                                                                                                                                             | [remote_mcp_agent.py](01-generative-ai/04-mcp/01-remote/remote_mcp_agent.py)                                             |
-| [04-mcp/02-local](01-generative-ai/04-mcp/02-local/README.md)                           | Use tools from an MCP server on your computer.                   | [local_mcp_model.py](01-generative-ai/04-mcp/02-local/local_mcp_model.py)                                                                                                                                                                                                                                                                                                                                | [local_mcp_agent.py](01-generative-ai/04-mcp/02-local/local_mcp_agent.py)                                                |
+| [03-tools/01-code-interpreter](01-generative-ai/03-tools/01-code-interpreter/README.md) | Let the model write and run Python in a sandbox.                 | [model.py](01-generative-ai/03-tools/01-code-interpreter/model.py)                                                                                                                                                                                                                                                                                                                                       | [agent.py](01-generative-ai/03-tools/01-code-interpreter/agent.py)                                                       |
+| [03-tools/02-web-search](01-generative-ai/03-tools/02-web-search/README.md)             | Answer from current web results, with citations.                 | [model.py](01-generative-ai/03-tools/02-web-search/model.py)                                                                                                                                                                                                                                                                                                                                             | [agent.py](01-generative-ai/03-tools/02-web-search/agent.py)                                                             |
+| [03-tools/03-file-search](01-generative-ai/03-tools/03-file-search/README.md)           | Answer from your own documents.                                  | [model.py](01-generative-ai/03-tools/03-file-search/model.py)                                                                                                                                                                                                                                                                                                                                            | [agent.py](01-generative-ai/03-tools/03-file-search/agent.py)                                                            |
+| [03-tools/04-function-calling](01-generative-ai/03-tools/04-function-calling/README.md) | Let the model call your Python function.                         | [model.py](01-generative-ai/03-tools/04-function-calling/model.py)                                                                                                                                                                                                                                                                                                                                       | [agent.py](01-generative-ai/03-tools/04-function-calling/agent.py)                                                       |
+| [04-mcp/01-remote](01-generative-ai/04-mcp/01-remote/README.md)                         | Use tools from a public MCP server.                              | [model.py](01-generative-ai/04-mcp/01-remote/model.py)                                                                                                                                                                                                                                                                                                                                                   | [agent.py](01-generative-ai/04-mcp/01-remote/agent.py)                                                                   |
+| [04-mcp/02-local](01-generative-ai/04-mcp/02-local/README.md)                           | Use tools from an MCP server on your computer.                   | [model.py](01-generative-ai/04-mcp/02-local/model.py)                                                                                                                                                                                                                                                                                                                                                    | [agent.py](01-generative-ai/04-mcp/02-local/agent.py)                                                                    |
 
 ### Model or agent
 
-Folders are named after what you learn. The end of a script's name says what it calls:
+Folders are named after what you learn. Each topic in `03-tools` and `04-mcp` has two
+scripts, named after what they call:
 
-| Script       | Calls            | SDK         | Endpoint     | Sign-in             | Choose it for                                                    |
-| ------------ | ---------------- | ----------- | ------------ | ------------------- | ---------------------------------------------------------------- |
-| `*_model.py` | A model directly | OpenAI SDK  | Azure OpenAI | API key or Entra ID | OpenAI models with standard tools, and the best latency.         |
-| `*_agent.py` | A saved agent    | Foundry SDK | Project      | Entra ID            | Saved agents, Foundry-specific tools, or data kept in a project. |
+| Script     | Calls            | SDK         | Endpoint     | Sign-in             | Choose it for                                                    |
+| ---------- | ---------------- | ----------- | ------------ | ------------------- | ---------------------------------------------------------------- |
+| `model.py` | A model directly | OpenAI SDK  | Azure OpenAI | API key or Entra ID | OpenAI models with standard tools, and the best latency.         |
+| `agent.py` | A saved agent    | Foundry SDK | Project      | Entra ID            | Saved agents, Foundry-specific tools, or data kept in a project. |
 
-The scripts in `01-model-calls` don't need the ending, because they all call a model. Two
-of them use the project endpoint, with only Entra ID, so you can compare:
+Everything in `01-model-calls` calls a model, and everything in `02-agents` calls an
+agent. Two of the model scripts use the project endpoint, with only Entra ID, so you can
+compare:
 `responses_project_endpoint.py` with the OpenAI SDK, and `responses_foundry_sdk.py` with
 the Foundry SDK.
 
@@ -69,8 +71,8 @@ guide for skills measured as of April 16, 2026.
    that says what it demonstrates, such as `03-text-analysis/01-sentiment`. Numbers
    start at 01 in each folder. Group related topics in a folder of their own, such as
    `03-tools` or `04-mcp`.
-2. Add the scripts. If a topic can be called both ways, add one ending in `_model.py` and
-   one ending in `_agent.py`.
+2. Add the scripts. If a topic can be called both ways, name them `model.py` and
+   `agent.py`. Don't repeat the folder name in a script's name.
 3. Add one `.env.example` and one `requirements.txt` for the topic. In `.env.example`, say
    which script uses each value.
 4. Put sample files, such as images or audio, in the topic folder.
@@ -81,14 +83,14 @@ guide for skills measured as of April 16, 2026.
 Entra ID works for every combination that's possible. API keys work for calling models,
 but never for agents.
 
-| You call | Endpoint     | SDK         | API key | Entra ID | In this repository                                  |
-| -------- | ------------ | ----------- | ------- | -------- | --------------------------------------------------- |
-| A model  | Azure OpenAI | OpenAI SDK  | Yes     | Yes      | `*_model.py`, and three scripts in `01-model-calls` |
-| A model  | Project      | Foundry SDK | See ¹   | Yes      | `responses_foundry_sdk.py`                          |
-| A model  | Project      | OpenAI SDK  | See ¹   | Yes      | `responses_project_endpoint.py`                     |
-| An agent | Project      | Foundry SDK | No      | Yes      | `*_agent.py`                                        |
-| An agent | Project      | OpenAI SDK  | No      | Yes      | Not used²                                           |
-| An agent | Azure OpenAI | Either      | No      | No       | Not possible: agents are in a project               |
+| You call | Endpoint     | SDK         | API key | Entra ID | In this repository                                |
+| -------- | ------------ | ----------- | ------- | -------- | ------------------------------------------------- |
+| A model  | Azure OpenAI | OpenAI SDK  | Yes     | Yes      | `model.py`, and three scripts in `01-model-calls` |
+| A model  | Project      | Foundry SDK | See ¹   | Yes      | `responses_foundry_sdk.py`                        |
+| A model  | Project      | OpenAI SDK  | See ¹   | Yes      | `responses_project_endpoint.py`                   |
+| An agent | Project      | Foundry SDK | No      | Yes      | `agent.py`, and both scripts in `02-agents`       |
+| An agent | Project      | OpenAI SDK  | No      | Yes      | Not used²                                         |
+| An agent | Azure OpenAI | Either      | No      | No       | Not possible: agents are in a project             |
 
 ¹ Microsoft lists API keys as supported for model calls, but its project endpoint
 examples use Entra ID, so these samples do too. API keys aren't tested here.
@@ -99,10 +101,10 @@ does for you.
 To choose, ask two questions:
 
 1. **Are you calling a model or an agent?** Agents need the project endpoint and
-   Entra ID, so start from an `_agent.py` script.
+   Entra ID, so start from an `agent.py` script.
 2. **If it's a model, do you need project features?** These include Foundry-specific
    tools, other Foundry models, and data kept in a project. If so, start from
-   `responses_foundry_sdk.py`. If not, start from a `_model.py` script.
+   `responses_foundry_sdk.py`. If not, start from a `model.py` script.
 
 ## Prerequisites
 

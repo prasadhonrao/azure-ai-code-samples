@@ -1,6 +1,6 @@
 """Function calling: the model asks for a function and this script runs it.
 
-Run: python 01-generative-ai/03-tools/04-function-calling/function_calling_model.py
+Run: python 01-generative-ai/03-tools/04-function-calling/model.py
 """
 
 import json

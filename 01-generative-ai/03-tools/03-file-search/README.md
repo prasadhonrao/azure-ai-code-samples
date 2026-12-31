@@ -5,10 +5,10 @@ Answer questions from your own documents. The scripts upload the files in
 
 ## Scripts
 
-| Script                                       | Calls    | What it shows                     |
-| -------------------------------------------- | -------- | --------------------------------- |
-| [file_search_model.py](file_search_model.py) | A model  | Sends the tool with each request. |
-| [file_search_agent.py](file_search_agent.py) | An agent | Saves the tool in an agent.       |
+| Script               | Calls    | What it shows                     |
+| -------------------- | -------- | --------------------------------- |
+| [model.py](model.py) | A model  | Sends the tool with each request. |
+| [agent.py](agent.py) | An agent | Saves the tool in an agent.       |
 
 ## Set up
 
@@ -21,15 +21,15 @@ cp .env.example .env
 
 Then set the values in `.env` for the script you want to run:
 
-| Script                 | Variable                | Value                                                                  |
-| ---------------------- | ----------------------- | ---------------------------------------------------------------------- |
-| `file_search_agent.py` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
-| `file_search_model.py` | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
-| `file_search_model.py` | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
-| Both                   | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
-| `file_search_agent.py` | `FOUNDRY_AGENT_NAME`    | A name for the agent it creates.                                       |
+| Script     | Variable                | Value                                                                  |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- |
+| `agent.py` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+| `model.py` | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `model.py` | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
+| Both       | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
+| `agent.py` | `FOUNDRY_AGENT_NAME`    | A name for the agent it creates.                                       |
 
-Run `az login`, unless you only run `file_search_model.py` with an API key. See the
+Run `az login`, unless you only run `model.py` with an API key. See the
 [main README](../../../README.md#prerequisites) for prerequisites and roles.
 
 ## Run
@@ -37,8 +37,8 @@ Run `az login`, unless you only run `file_search_model.py` with an API key. See 
 Run either script:
 
 ```
-python file_search_model.py
-python file_search_agent.py
+python model.py
+python agent.py
 ```
 
 The script lists each file as it's loaded, with a status of `completed` if it can be
@@ -67,6 +67,6 @@ not Excel or CSV. See the
 
 - File search is billed in addition to token usage.
 - Type `exit` rather than closing the terminal. The scripts then delete the vector
-  store and uploaded files, and `file_search_agent.py` also deletes the agent version it
+  store and uploaded files, and `agent.py` also deletes the agent version it
   created.
-- Agents don't accept API keys, so `file_search_agent.py` always uses Entra ID.
+- Agents don't accept API keys, so `agent.py` always uses Entra ID.
