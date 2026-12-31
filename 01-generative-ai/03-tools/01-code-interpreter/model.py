@@ -7,7 +7,7 @@ import os
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, omit
 
 load_dotenv()
 
@@ -22,7 +22,7 @@ token_provider = get_bearer_token_provider(
 client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provider)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print(
     "Try: These are ticket resolution times in hours: [12, 19, 23, 25, 30, 42, 55]."
     " Find the mean and median. (type 'exit' to quit)"

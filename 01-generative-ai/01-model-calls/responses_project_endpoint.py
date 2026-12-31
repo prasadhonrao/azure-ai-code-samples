@@ -7,7 +7,7 @@ import os
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, omit
 
 load_dotenv()
 
@@ -24,7 +24,7 @@ client = OpenAI(
 )
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print("Try: How do I connect to the company VPN? (type 'exit' to quit)")
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:

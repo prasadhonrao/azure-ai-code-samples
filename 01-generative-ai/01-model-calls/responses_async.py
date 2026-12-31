@@ -8,7 +8,7 @@ import os
 
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, omit
 
 load_dotenv()
 
@@ -19,7 +19,7 @@ api_key = os.environ.get("API_KEY")
 
 async def chat(client: AsyncOpenAI) -> None:
     # Chat until the user types 'exit'. The response ID carries the conversation.
-    previous_response_id = None
+    previous_response_id = omit
     print("Try: How do I connect to the company VPN? (type 'exit' to quit)")
     # input() runs in a thread so it doesn't block the event loop.
     while (prompt := (await asyncio.to_thread(input, "\nYou: ")).strip()).lower() != "exit":

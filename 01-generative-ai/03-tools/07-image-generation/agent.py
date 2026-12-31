@@ -16,6 +16,7 @@ from azure.ai.projects.models import (
 )
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
+from openai import omit
 
 load_dotenv()
 
@@ -52,7 +53,7 @@ agent = project.agents.create_version(
 client = project.get_openai_client(agent_name=agent.name)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print(
     "Try: Create a poster reminding Zynsys staff to lock their screens."
     " (type 'exit' to quit)"

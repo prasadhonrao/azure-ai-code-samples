@@ -1,3 +1,4 @@
 azure-ai-projects~=2.5
 azure-identity~=1.19
+openai~=2.8
 python-dotenv~=1.0

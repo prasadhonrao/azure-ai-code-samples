@@ -9,7 +9,7 @@ import os
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, omit
 
 load_dotenv()
 
@@ -36,7 +36,7 @@ tools = [
 ]
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print(
     "Try: How do I reset a user's password in Microsoft Entra ID?"
     " (type 'exit' to quit)"

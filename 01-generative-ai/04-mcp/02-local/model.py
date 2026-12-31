@@ -13,7 +13,7 @@ from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, omit
 
 load_dotenv()
 
@@ -45,7 +45,7 @@ async def chat(client: AsyncOpenAI) -> None:
         ]
 
         # Chat until the user types 'exit'.
-        previous_response_id = None
+        previous_response_id = omit
         print("Tools found:", ", ".join(tool['name'] for tool in tools))
         print(
             "Try: What's happening with ticket INC-1001, and how do I fix my VPN?"

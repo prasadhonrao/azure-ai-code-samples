@@ -10,7 +10,7 @@ from pathlib import Path
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, omit
 
 load_dotenv()
 
@@ -34,7 +34,7 @@ for path in sorted((Path(__file__).parent / "policies").iterdir()):
 
 try:
     # Chat until the user types 'exit'; the model searches the store.
-    previous_response_id = None
+    previous_response_id = omit
     print("Try: How long do I have to return a Zynsys ProBook X2 laptop? (type 'exit' to quit)")
     while (prompt := input("\nYou: ").strip()).lower() != "exit":
         if not prompt:

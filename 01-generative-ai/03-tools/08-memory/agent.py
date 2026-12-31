@@ -14,6 +14,7 @@ from azure.ai.projects.models import (
 )
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
+from openai import omit
 
 load_dotenv()
 
@@ -68,7 +69,7 @@ agent = project.agents.create_version(
 client = project.get_openai_client(agent_name=agent.name)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print(
     "Try: Remember that I use a ProBook X2 with Windows 11."
     " Then type 'new' and ask: Which laptop do I have? (type 'exit' to quit)"
@@ -78,7 +79,7 @@ while (prompt := input("\nYou: ").strip()).lower() != "exit":
         continue
     # A new conversation has no history, so only memory carries over.
     if prompt.lower() == "new":
-        previous_response_id = None
+        previous_response_id = omit
         print("Started a new conversation.")
         continue
     response = client.responses.create(

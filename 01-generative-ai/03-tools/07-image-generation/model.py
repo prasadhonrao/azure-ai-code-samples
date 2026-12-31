@@ -11,7 +11,7 @@ from pathlib import Path
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, omit
 
 load_dotenv()
 
@@ -30,7 +30,7 @@ token_provider = get_bearer_token_provider(
 client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provider)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print(
     "Try: Create a poster reminding Zynsys staff to lock their screens."
     " (type 'exit' to quit)"

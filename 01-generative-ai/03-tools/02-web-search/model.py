@@ -9,7 +9,7 @@ import os
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, omit
 
 load_dotenv()
 
@@ -24,7 +24,7 @@ token_provider = get_bearer_token_provider(
 client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provider)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
-previous_response_id = None
+previous_response_id = omit
 print("Try: What are the latest known issues in Windows 11? (type 'exit' to quit)")
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
