@@ -1,4 +1,0 @@
-azure-identity~=1.19
-aiohttp~=3.11
-openai~=2.8
-python-dotenv~=1.0

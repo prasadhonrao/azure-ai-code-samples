@@ -3,18 +3,19 @@
 Create a prompt agent in a Foundry project and chat with it. The agent's model and
 instructions are saved in the project, so other apps can use it by name.
 
-Agents belong to a Foundry project, so this topic only has a `foundry_sdk` version.
+Agents belong to a Foundry project, so both scripts use the project endpoint and the
+Foundry SDK.
 
 ## Scripts
 
-| Script                                                     | What it shows                                    |
-| ---------------------------------------------------------- | ------------------------------------------------ |
-| [foundry_sdk/create_agent.py](foundry_sdk/create_agent.py) | Creates an IT support agent, then chats with it. |
-| [foundry_sdk/call_agent.py](foundry_sdk/call_agent.py)     | Chats with an agent that already exists.         |
+| Script                             | What it shows                                    |
+| ---------------------------------- | ------------------------------------------------ |
+| [create_agent.py](create_agent.py) | Creates an IT support agent, then chats with it. |
+| [call_agent.py](call_agent.py)     | Chats with an agent that already exists.         |
 
 ## Set up
 
-Go to `foundry_sdk`, then run:
+From this folder, run:
 
 ```
 pip install -r requirements.txt
