@@ -20,6 +20,10 @@ load_dotenv()
 azure_openai_endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
 api_key = os.environ.get("API_KEY")
+instructions = (
+    "You are an IT support assistant for Zynsys, an IT company."
+    " Use your tools to answer, and say so if they don't have the answer."
+)
 
 
 async def chat(client: AsyncOpenAI) -> None:
@@ -42,7 +46,11 @@ async def chat(client: AsyncOpenAI) -> None:
 
         # Chat until the user types 'exit'.
         previous_response_id = None
-        print("Try: Where is order GL-1001? (type 'exit' to quit)")
+        print("Tools found:", ", ".join(tool['name'] for tool in tools))
+        print(
+            "Try: What's happening with ticket INC-1001, and how do I fix my VPN?"
+            " (type 'exit' to quit)"
+        )
         # input() runs in a thread so the MCP session stays responsive.
         while (prompt := (await asyncio.to_thread(input, "\nYou: ")).strip()).lower() != "exit":
             if not prompt:
@@ -51,6 +59,7 @@ async def chat(client: AsyncOpenAI) -> None:
             # 1. Send the question with the server's tools.
             response = await client.responses.create(
                 model=model_deployment_name,
+                instructions=instructions,
                 input=prompt,
                 tools=tools,
                 previous_response_id=previous_response_id,
@@ -71,6 +80,7 @@ async def chat(client: AsyncOpenAI) -> None:
                     )
                 response = await client.responses.create(
                     model=model_deployment_name,
+                    instructions=instructions,
                     input=results,
                     tools=tools,
                     previous_response_id=response.id,

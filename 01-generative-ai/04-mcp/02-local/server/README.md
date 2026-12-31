@@ -1,10 +1,14 @@
 # Local MCP server
 
-A small Model Context Protocol (MCP) server built with Flask. Its one tool,
-`get_order_status`, looks up made-up orders `GL-1001` and `GL-1002`.
-
-It doesn't call Azure, so it needs no `.env`. Both
+A small Model Context Protocol (MCP) server built with Flask, for Zynsys IT support. Both
 [local MCP samples](../README.md) use it.
+
+- [server.py](server.py) handles the MCP messages.
+- [tools.py](tools.py) holds the three tools.
+- [articles.json](articles.json) holds the made-up help articles.
+
+It doesn't call Azure, so it needs no `.env`. `get_product_lifecycle` calls
+[endoflife.date](https://endoflife.date), so that tool needs internet access.
 
 ## Run
 
@@ -16,6 +20,11 @@ python server.py
 ```
 
 Leave it running while you use a sample, and press Ctrl+C to stop it.
+
+## Add a tool
+
+In `tools.py`, write the function, add it to `FUNCTIONS`, and describe it in `TOOLS`.
+Then restart the server. The samples find it on their next run.
 
 ## Good to know
 

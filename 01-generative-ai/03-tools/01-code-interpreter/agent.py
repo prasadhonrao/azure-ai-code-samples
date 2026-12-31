@@ -32,7 +32,10 @@ agent = project.agents.create_version(
     agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
-        instructions="Use Python for calculations.",
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Use Python for calculations."
+        ),
         tools=[CodeInterpreterTool(container=AutoCodeInterpreterToolParam())],
     ),
 )
@@ -42,8 +45,8 @@ client = project.get_openai_client(agent_name=agent.name)
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
 print(
-    "Try: Find the mean and median of [12, 19, 23, 25, 30, 42, 55]."
-    " (type 'exit' to quit)"
+    "Try: These are ticket resolution times in hours: [12, 19, 23, 25, 30, 42, 55]."
+    " Find the mean and median. (type 'exit' to quit)"
 )
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:

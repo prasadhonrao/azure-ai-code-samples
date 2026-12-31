@@ -1,0 +1,58 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Product lifecycle",
+    "version": "1.0.0",
+    "description": "Support dates for software products, from endoflife.date."
+  },
+  "servers": [
+    {
+      "url": "https://endoflife.date/api/v1"
+    }
+  ],
+  "paths": {
+    "/products/{product}": {
+      "get": {
+        "operationId": "getProductLifecycle",
+        "summary": "Get the support dates for every version of a product.",
+        "description": "In each release, eoasFrom is when active support ends, eolFrom is when security support ends, and eoesFrom is when paid extended support ends.",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "description": "Product ID in lowercase, with hyphens between words.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "windows",
+                "windows-server",
+                "office",
+                "mssqlserver",
+                "macos",
+                "ubuntu",
+                "python",
+                "nodejs"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The product and its releases.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The product wasn't found."
+          }
+        }
+      }
+    }
+  }
+}

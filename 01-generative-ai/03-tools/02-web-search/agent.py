@@ -30,7 +30,10 @@ agent = project.agents.create_version(
     agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
-        instructions="Search the web and cite your sources.",
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Search the web and cite your sources."
+        ),
         tools=[WebSearchTool()],
     ),
 )
@@ -39,10 +42,7 @@ client = project.get_openai_client(agent_name=agent.name)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
-print(
-    "Try: Summarize three recent developments in cloud security."
-    " (type 'exit' to quit)"
-)
+print("Try: What are the latest known issues in Windows 11? (type 'exit' to quit)")
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
         continue

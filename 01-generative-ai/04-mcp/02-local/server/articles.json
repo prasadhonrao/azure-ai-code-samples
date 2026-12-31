@@ -1,0 +1,32 @@
+[
+  {
+    "id": "vpn-disconnects",
+    "title": "Fix a VPN that keeps disconnecting",
+    "content": "If the Zynsys VPN keeps disconnecting: 1. Update Zynsys Connect to version 5.2 or later. 2. Use a wired connection or move closer to your Wi-Fi router. 3. Turn off any other VPN app. 4. In Zynsys Connect, select Settings, then Reset profile, and sign in again. If it still disconnects, open a ticket and attach the log from Settings, then Export log.",
+    "url": "https://help.zynsys.example/vpn-disconnects"
+  },
+  {
+    "id": "mfa-new-phone",
+    "title": "Set up sign-in approval on a new phone",
+    "content": "Before you erase your old phone, open the Zynsys account portal, select Security info, and add the new phone. Approve a test sign-in, then remove the old phone. If you no longer have the old phone, call the service desk. They check your identity and give you a temporary pass that works for 1 hour.",
+    "url": "https://help.zynsys.example/mfa-new-phone"
+  },
+  {
+    "id": "printer-setup",
+    "title": "Add an office printer",
+    "content": "Connect to the Zynsys office network or VPN. Open the Company Portal app, search for your floor, such as Floor 3 Printer, and select Install. Hold your badge to the printer to release your documents. Unreleased documents are deleted after 24 hours.",
+    "url": "https://help.zynsys.example/printer-setup"
+  },
+  {
+    "id": "software-request",
+    "title": "Request new software",
+    "content": "Open the Company Portal app and search for the software. If it's listed, select Install. If it isn't, select Request software and give a business reason. Your manager approves the request, then IT checks the license and security. Most requests take 5 business days.",
+    "url": "https://help.zynsys.example/software-request"
+  },
+  {
+    "id": "slow-laptop",
+    "title": "Speed up a slow laptop",
+    "content": "Restart the laptop, then install any updates in Windows Update. Close apps you don't need and keep at least 20 GB of storage free. If a Zynsys ProBook X2 is still slow, run ProBook Diagnostics from the Start menu and attach the report to a ticket.",
+    "url": "https://help.zynsys.example/slow-laptop"
+  }
+]

@@ -25,16 +25,17 @@ client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provide
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
-print(
-    "Try: Summarize three recent developments in cloud security."
-    " (type 'exit' to quit)"
-)
+print("Try: What are the latest known issues in Windows 11? (type 'exit' to quit)")
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
         continue
     # The web search tool is attached to each request.
     response = client.responses.create(
         model=model_deployment_name,
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Search the web and cite your sources."
+        ),
         input=prompt,
         tools=[{"type": "web_search"}],
         previous_response_id=previous_response_id,

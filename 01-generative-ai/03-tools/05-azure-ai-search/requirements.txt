@@ -1,0 +1,4 @@
+azure-ai-projects~=2.4
+azure-identity~=1.19
+azure-search-documents~=12.1
+python-dotenv~=1.0

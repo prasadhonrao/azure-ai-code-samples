@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "category": "OpenAPI",
+    "authType": "None",
+    "target": "https://endoflife.date",
+    "metadata": {
+      "type": "openapi"
+    }
+  }
+}

@@ -42,7 +42,10 @@ agent = project.agents.create_version(
     agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
-        instructions="Answer from the policy documents.",
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Answer from the policy documents."
+        ),
         tools=[FileSearchTool(vector_store_ids=[store.id])],
     ),
 )

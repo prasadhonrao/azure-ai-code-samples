@@ -41,6 +41,10 @@ try:
             continue
         response = client.responses.create(
             model=model_deployment_name,
+            instructions=(
+                "You are an IT support assistant for Zynsys, an IT company."
+                " Answer from the policy documents."
+            ),
             input=prompt,
             tools=[{"type": "file_search", "vector_store_ids": [store.id]}],
             previous_response_id=previous_response_id,

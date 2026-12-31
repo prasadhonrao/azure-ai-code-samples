@@ -24,8 +24,8 @@ client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provide
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
 print(
-    "Try: Use Python to find the mean and median of [12, 19, 23, 25, 30, 42, 55]."
-    " (type 'exit' to quit)"
+    "Try: These are ticket resolution times in hours: [12, 19, 23, 25, 30, 42, 55]."
+    " Find the mean and median. (type 'exit' to quit)"
 )
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
@@ -33,6 +33,10 @@ while (prompt := input("\nYou: ").strip()).lower() != "exit":
     # The code interpreter tool is attached to each request.
     response = client.responses.create(
         model=model_deployment_name,
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Use Python for calculations."
+        ),
         input=prompt,
         tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
         previous_response_id=previous_response_id,

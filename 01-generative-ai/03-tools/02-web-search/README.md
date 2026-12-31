@@ -43,7 +43,7 @@ python agent.py
 
 Both print the answer, then its sources if there are any.
 
-Try: _Summarize three recent developments in cloud security._ Type `exit` to quit.
+Try: _What are the latest known issues in Windows 11?_ Type `exit` to quit.
 
 ## Good to know
 

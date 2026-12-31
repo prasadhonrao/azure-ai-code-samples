@@ -4,8 +4,8 @@ Let the model use your own Python code. The model decides when it needs a functi
 and with which arguments, your script runs it, and the model uses the result in its
 answer.
 
-The sample function, `get_order_status`, looks up made-up orders `GL-1001` and
-`GL-1002`.
+The sample function, `get_ticket_status`, looks up made-up support tickets `INC-1001`
+and `INC-1002`.
 
 ## Scripts
 
@@ -45,7 +45,7 @@ python model.py
 python agent.py
 ```
 
-Try: _Where is order GL-1001?_ Type `exit` to quit.
+Try: _What's happening with ticket INC-1001?_ Type `exit` to quit.
 
 ## Good to know
 
@@ -54,7 +54,9 @@ Try: _Where is order GL-1001?_ Type `exit` to quit.
 - The model chooses the arguments, so validate them before using them in real code,
   such as a database query.
 - To add a function, write it, describe it in the tools, and call it by name. The
-  scripts currently assume every call is for `get_order_status`.
+  scripts currently assume every call is for `get_ticket_status`.
 - Each run of `agent.py` adds a new version of the agent, which stays in your
   project after the script ends.
 - Agents don't accept API keys, so `agent.py` always uses Entra ID.
+- The [local MCP server](../../04-mcp/02-local/README.md) offers this same tool to any
+  agent that connects to it.

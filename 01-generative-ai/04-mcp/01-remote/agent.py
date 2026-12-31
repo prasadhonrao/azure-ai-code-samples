@@ -30,7 +30,10 @@ agent = project.agents.create_version(
     agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
-        instructions="Use Microsoft Learn documentation and include source links.",
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Use Microsoft Learn documentation and include source links."
+        ),
         tools=[
             MCPTool(
                 server_label="microsoft_learn",
@@ -47,7 +50,10 @@ client = project.get_openai_client(agent_name=agent.name)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
-print("Try: How do Azure Functions managed identities work? (type 'exit' to quit)")
+print(
+    "Try: How do I reset a user's password in Microsoft Entra ID?"
+    " (type 'exit' to quit)"
+)
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
         continue

@@ -19,19 +19,22 @@ foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 
 # The function your code runs.
-def get_order_status(order_id: str) -> str:
-    orders = {"GL-1001": "shipped, arriving 2026-12-28", "GL-1002": "processing"}
-    return orders.get(order_id, "order not found")
+def get_ticket_status(ticket_id: str) -> str:
+    tickets = {
+        "INC-1001": "in progress, assigned to the network team",
+        "INC-1002": "resolved, waiting for you to confirm",
+    }
+    return tickets.get(ticket_id, "ticket not found")
 
 
 # The description of the function that the model sees.
-order_tool = FunctionTool(
-    name="get_order_status",
-    description="Look up the shipping status of an order by its order ID.",
+ticket_tool = FunctionTool(
+    name="get_ticket_status",
+    description="Look up the status of a support ticket by its ticket ID.",
     parameters={
         "type": "object",
-        "properties": {"order_id": {"type": "string"}},
-        "required": ["order_id"],
+        "properties": {"ticket_id": {"type": "string"}},
+        "required": ["ticket_id"],
         "additionalProperties": False,
     },
     strict=True,
@@ -49,15 +52,18 @@ agent = project.agents.create_version(
     agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
-        instructions="Use get_order_status to answer questions about orders.",
-        tools=[order_tool],
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Use get_ticket_status to answer questions about tickets."
+        ),
+        tools=[ticket_tool],
     ),
 )
 client = project.get_openai_client(agent_name=agent.name)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
-print("Try: Where is order GL-1001? (type 'exit' to quit)")
+print("Try: What's happening with ticket INC-1001? (type 'exit' to quit)")
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
     if not prompt:
         continue
@@ -73,7 +79,7 @@ while (prompt := input("\nYou: ").strip()).lower() != "exit":
             {
                 "type": "function_call_output",
                 "call_id": item.call_id,
-                "output": get_order_status(**json.loads(item.arguments)),
+                "output": get_ticket_status(**json.loads(item.arguments)),
             }
             for item in calls
         ]

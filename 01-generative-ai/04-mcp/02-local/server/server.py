@@ -1,11 +1,10 @@
-"""Minimal Flask MCP server with made-up order data. No authentication: local only.
+"""Minimal Flask MCP server for Zynsys IT support. No authentication: local only.
 
 Run: python 01-generative-ai/04-mcp/02-local/server/server.py
 """
 
-import json
-
 from flask import Flask, abort, jsonify, request
+from jsonschema import ValidationError, validate
 from mcp.types import (
     CallToolRequestParams,
     InitializeRequestParams,
@@ -14,32 +13,11 @@ from mcp.types import (
 )
 from werkzeug.exceptions import BadRequest
 
+from tools import FUNCTIONS, TOOLS
+
 app = Flask(__name__)
 app.config["TRUSTED_HOSTS"] = ["127.0.0.1", "localhost"]
 PROTOCOL_VERSION = "2025-06-18"
-
-# Made-up data and the one tool this server offers.
-ORDERS = {
-    "GL-1001": {"status": "shipped", "estimated_delivery": "2026-12-28"},
-    "GL-1002": {"status": "processing", "estimated_delivery": "not yet available"},
-}
-
-ORDER_TOOL = {
-    "name": "get_order_status",
-    "description": "Look up an order's shipping status and estimated delivery date.",
-    "inputSchema": {
-        "type": "object",
-        "properties": {
-            "order_id": {
-                "type": "string",
-                "minLength": 1,
-                "description": "An order ID, for example GL-1001.",
-            }
-        },
-        "required": ["order_id"],
-        "additionalProperties": False,
-    },
-}
 
 
 @app.before_request
@@ -98,38 +76,31 @@ def mcp_endpoint():
                 else PROTOCOL_VERSION
             ),
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "local-orders", "version": "1.0.0"},
+            "serverInfo": {"name": "zynsys-it-support", "version": "1.0.0"},
         }
     elif message.method == "ping":
         result = {}
     elif message.method == "tools/list":
-        result = {"tools": [ORDER_TOOL]}
+        result = {"tools": TOOLS}
     elif message.method == "tools/call":
         try:
             call_params = CallToolRequestParams.model_validate(message.params)
         except ValueError:
             return rpc_error(message.id, -32602, "Invalid tool call parameters")
-        if call_params.name != ORDER_TOOL["name"]:
+        tool = next((tool for tool in TOOLS if tool["name"] == call_params.name), None)
+        if tool is None:
             return rpc_error(message.id, -32602, f"Unknown tool: {call_params.name}")
-        arguments = call_params.arguments
-        if (
-            not isinstance(arguments, dict)
-            or set(arguments) != {"order_id"}
-            or not isinstance(arguments["order_id"], str)
-            or not arguments["order_id"].strip()
-        ):
-            return rpc_error(message.id, -32602, "Provide one nonempty string: order_id")
-        order_id = arguments["order_id"].strip().upper()
-        order = ORDERS.get(order_id)
-        text = (
-            json.dumps({"order_id": order_id, **order})
-            if order is not None
-            else f"Order {order_id} not found. Sample orders: GL-1001 and GL-1002."
-        )
-        result = {
-            "content": [{"type": "text", "text": text}],
-            "isError": order is None,
-        }
+        arguments = call_params.arguments or {}
+        try:
+            validate(arguments, tool["inputSchema"])
+        except ValidationError as error:
+            return rpc_error(message.id, -32602, error.message)
+        try:
+            text, failed = FUNCTIONS[call_params.name](**arguments), False
+        except OSError as error:
+            # The model sees the error and can tell the user about it.
+            text, failed = f"The tool failed: {error}", True
+        result = {"content": [{"type": "text", "text": text}], "isError": failed}
     else:
         return rpc_error(message.id, -32601, f"Method not found: {message.method}")
 

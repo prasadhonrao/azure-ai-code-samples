@@ -44,8 +44,8 @@ python agent.py
 
 Both print the Python that was run, then the answer.
 
-Try: _Use Python to find the mean and median of [12, 19, 23, 25, 30, 42, 55]._
-Type `exit` to quit.
+Try: _These are ticket resolution times in hours: [12, 19, 23, 25, 30, 42, 55]. Find the
+mean and median._ Type `exit` to quit.
 
 ## Good to know
 

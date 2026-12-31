@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Images created by the image generation sample
+01-generative-ai/03-tools/07-image-generation/images/

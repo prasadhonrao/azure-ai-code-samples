@@ -44,8 +44,7 @@ python model.py
 python agent.py
 ```
 
-Try: _How do Azure Functions managed identities work? Include source links._ Type
-`exit` to quit.
+Try: _How do I reset a user's password in Microsoft Entra ID?_ Type `exit` to quit.
 
 ## Good to know
 

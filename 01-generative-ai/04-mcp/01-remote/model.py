@@ -38,7 +38,7 @@ tools = [
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None
 print(
-    "Try: How do Azure Functions managed identities work? Include source links."
+    "Try: How do I reset a user's password in Microsoft Entra ID?"
     " (type 'exit' to quit)"
 )
 while (prompt := input("\nYou: ").strip()).lower() != "exit":
@@ -46,6 +46,10 @@ while (prompt := input("\nYou: ").strip()).lower() != "exit":
         continue
     response = client.responses.create(
         model=model_deployment_name,
+        instructions=(
+            "You are an IT support assistant for Zynsys, an IT company."
+            " Use Microsoft Learn documentation and include source links."
+        ),
         input=prompt,
         tools=tools,
         previous_response_id=previous_response_id,

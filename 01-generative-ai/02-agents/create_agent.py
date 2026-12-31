@@ -30,7 +30,7 @@ agent = project.agents.create_version(
     agent_name=foundry_agent_name,
     definition=PromptAgentDefinition(
         model=model_deployment_name,
-        instructions="You are a helpful IT support assistant.",
+        instructions="You are an IT support assistant for Zynsys, an IT company.",
     ),
 )
 print(f"Created {agent.name} (version {agent.version})")

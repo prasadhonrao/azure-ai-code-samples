@@ -49,14 +49,21 @@ async def main() -> None:
                         agent_name=foundry_agent_name,
                         definition=PromptAgentDefinition(
                             model=model_deployment_name,
-                            instructions="Use get_order_status to answer questions about orders.",
+                            instructions=(
+                                "You are an IT support assistant for Zynsys, an IT company."
+                                " Use your tools to answer, and say so if they don't have the answer."
+                            ),
                             tools=tools,
                         ),
                     )
                     async with project.get_openai_client(agent_name=agent.name) as client:
                         # Chat until the user types 'exit'.
                         previous_response_id = None
-                        print("Try: Where is order GL-1001? (type 'exit' to quit)")
+                        print("Tools found:", ", ".join(tool.name for tool in tools))
+                        print(
+                            "Try: What's happening with ticket INC-1001, and how do I fix my VPN?"
+                            " (type 'exit' to quit)"
+                        )
                         # input() runs in a thread so the MCP session stays responsive.
                         while (prompt := (await asyncio.to_thread(input, "\nYou: ")).strip()).lower() != "exit":
                             if not prompt:
