@@ -18,21 +18,21 @@ load_dotenv()
 logging.basicConfig()
 logging.getLogger("azure.identity").setLevel(logging.INFO)
 
-foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
+project_endpoint = os.environ["PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
-foundry_api_key = os.environ.get("FOUNDRY_API_KEY")
+api_key = os.environ.get("API_KEY")
 
 # Create the AIProjectClient to interact with the Foundry project.
 credential = DefaultAzureCredential()
 project = AIProjectClient(
-    endpoint=foundry_project_endpoint,
+    endpoint=project_endpoint,
     credential=credential,
 )
 # The project supplies an authenticated OpenAI client.
 client = project.get_openai_client()
-if foundry_api_key:
+if api_key:
     print("Using API key authentication.")
-    client = client.with_options(api_key=foundry_api_key)
+    client = client.with_options(api_key=api_key)
     try:
         # List models so an invalid key fails before the chat starts.
         client.models.list()

@@ -24,12 +24,12 @@ cp .env.example .env
 
 Then set these values in `.env`:
 
-| Folder        | Variable                   | Value                                                                  |
-| ------------- | -------------------------- | ---------------------------------------------------------------------- |
-| Both          | `MODEL_DEPLOYMENT_NAME`    | Your deployment name, not the model name.                              |
-| `openai_sdk`  | `FOUNDRY_OPENAI_ENDPOINT`  | `https://<resource>.openai.azure.com/openai/v1/`                       |
-| `foundry_sdk` | `FOUNDRY_PROJECT_ENDPOINT` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
-| Both          | `FOUNDRY_API_KEY`          | Optional. Without it, the script uses Entra ID.                        |
+| Folder        | Variable                | Value                                                                  |
+| ------------- | ----------------------- | ---------------------------------------------------------------------- |
+| Both          | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
+| `openai_sdk`  | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `foundry_sdk` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+| Both          | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
 
 Run `az login` unless you use an API key. See the
 [main README](../../README.md#prerequisites) for prerequisites and roles.
@@ -52,4 +52,4 @@ Try: _How do I connect to the company VPN?_ Type `exit` to quit.
   log also names the credential that worked, such as `AzureCliCredential`.
 - An invalid key or missing sign-in stops the script before the chat starts. A
   wrong deployment name only fails on the first prompt.
-- If `FOUNDRY_API_KEY` is set, it is always used. Comment it out to use Entra ID.
+- If `API_KEY` is set, it is always used. Comment it out to use Entra ID.

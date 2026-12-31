@@ -82,13 +82,19 @@ guide for skills measured as of April 16, 2026.
 1. In the SDK folder you want to run, copy `.env.example` to `.env` and set
    the values it lists:
 
-   | Variable                   | Used in                                   | Value                                                                  |
-   | -------------------------- | ----------------------------------------- | ---------------------------------------------------------------------- |
-   | `MODEL_DEPLOYMENT_NAME`    | Both                                      | Your deployment name, not the model name.                              |
-   | `FOUNDRY_OPENAI_ENDPOINT`  | `openai_sdk`                              | `https://<resource>.openai.azure.com/openai/v1/`                       |
-   | `FOUNDRY_PROJECT_ENDPOINT` | `foundry_sdk`                             | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
-   | `FOUNDRY_AGENT_NAME`       | `foundry_sdk`, except `01-model-calls`    | The agent to create or call.                                           |
-   | `FOUNDRY_API_KEY`          | `openai_sdk`, and all of `01-model-calls` | Optional. See [Authentication](#authentication).                       |
+   | Variable                | Used in                                   | Value                                                                  |
+   | ----------------------- | ----------------------------------------- | ---------------------------------------------------------------------- |
+   | `MODEL_DEPLOYMENT_NAME` | Both                                      | Your deployment name, not the model name.                              |
+   | `AZURE_OPENAI_ENDPOINT` | `openai_sdk`                              | `https://<resource>.openai.azure.com/openai/v1/`                       |
+   | `PROJECT_ENDPOINT`      | `foundry_sdk`                             | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+   | `FOUNDRY_AGENT_NAME`    | `foundry_sdk`, except `01-model-calls`    | The agent to create or call.                                           |
+   | `API_KEY`               | `openai_sdk`, and all of `01-model-calls` | Optional. See [Authentication](#authentication).                       |
+
+   `AZURE_OPENAI_ENDPOINT`, `PROJECT_ENDPOINT` and `API_KEY` match the labels in the
+   Foundry portal: Azure OpenAI endpoint, Project endpoint and API key. Copy each value
+   from there.
+
+   A variable already set on your computer overrides the same name in `.env`.
 
    Scripts use only the nearest `.env`, looking in their own folder and then in the
    folders above it. To avoid repeating values, you can put one `.env` with all of them
@@ -99,11 +105,11 @@ guide for skills measured as of April 16, 2026.
 
 ## Authentication
 
-| Scripts                                                                      | With `FOUNDRY_API_KEY` set | Without it |
-| ---------------------------------------------------------------------------- | -------------------------- | ---------- |
-| `openai_sdk`                                                                 | API key                    | Entra ID   |
-| `foundry_sdk` in [01-model-calls](01-generative-ai/01-model-calls/README.md) | API key                    | Entra ID   |
-| `foundry_sdk` in the other topics, which use agents                          | Entra ID                   | Entra ID   |
+| Scripts                                                                      | With `API_KEY` set | Without it |
+| ---------------------------------------------------------------------------- | ------------------ | ---------- |
+| `openai_sdk`                                                                 | API key            | Entra ID   |
+| `foundry_sdk` in [01-model-calls](01-generative-ai/01-model-calls/README.md) | API key            | Entra ID   |
+| `foundry_sdk` in the other topics, which use agents                          | Entra ID           | Entra ID   |
 
 The [Agents service doesn't support API keys](https://learn.microsoft.com/azure/foundry/concepts/authentication-authorization-foundry).
 Microsoft recommends Entra ID for production.

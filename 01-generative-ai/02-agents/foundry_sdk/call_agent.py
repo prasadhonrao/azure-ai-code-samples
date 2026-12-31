@@ -16,12 +16,12 @@ load_dotenv()
 logging.basicConfig()
 logging.getLogger("azure.identity").setLevel(logging.INFO)
 
-foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
+project_endpoint = os.environ["PROJECT_ENDPOINT"]
 foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 # Create the AIProjectClient to interact with the Foundry project.
 project = AIProjectClient(
-    endpoint=foundry_project_endpoint,
+    endpoint=project_endpoint,
     credential=DefaultAzureCredential(),
     allow_preview=True,
 )

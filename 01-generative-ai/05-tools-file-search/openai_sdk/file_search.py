@@ -20,13 +20,13 @@ load_dotenv()
 logging.basicConfig()
 logging.getLogger("azure.identity").setLevel(logging.INFO)
 
-foundry_openai_endpoint = os.environ["FOUNDRY_OPENAI_ENDPOINT"]
+azure_openai_endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
-foundry_api_key = os.environ.get("FOUNDRY_API_KEY")
+api_key = os.environ.get("API_KEY")
 
-if foundry_api_key:
+if api_key:
     print("Using API key authentication.")
-    client = OpenAI(base_url=foundry_openai_endpoint, api_key=foundry_api_key)
+    client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key)
     try:
         # List models so an invalid key fails before the chat starts.
         client.models.list()
@@ -42,14 +42,15 @@ else:
         token_provider()
     except ClientAuthenticationError:
         raise SystemExit("Entra ID sign-in failed. Run 'az login' and try again.")
-    client = OpenAI(base_url=foundry_openai_endpoint, api_key=token_provider)
+    client = OpenAI(base_url=azure_openai_endpoint, api_key=token_provider)
 
 # Upload the policy files into a vector store.
 store = client.vector_stores.create(name="zynsys-policies")
-files = [
-    client.vector_stores.files.upload_and_poll(vector_store_id=store.id, file=path)
-    for path in (Path(__file__).parents[1] / "policies").iterdir()
-]
+files = []
+for path in sorted((Path(__file__).parents[1] / "policies").iterdir()):
+    file = client.vector_stores.files.upload_and_poll(vector_store_id=store.id, file=path)
+    files.append(file)
+    print(f"{path.name}: {file.status}")
 
 try:
     # Chat until the user types 'exit'; the model searches the store.

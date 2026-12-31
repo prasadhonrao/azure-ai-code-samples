@@ -1,0 +1,66 @@
+Zynsys Device Return Policy
+
+This policy applies to customers who buy devices directly from Zynsys. It explains
+when a device can be returned, how to return it, and what the warranty covers.
+
+1. Return periods and warranty
+
+Zynsys ProBook X2 laptop
+- Returns are accepted within 30 days of purchase.
+- The laptop carries a 2-year limited hardware warranty.
+
+Zynsys SecureEdge router
+- Returns are accepted within 30 days of purchase.
+- The router carries a 3-year limited hardware warranty.
+
+Accessories, such as docks, chargers and keyboards
+- Returns are accepted within 14 days of purchase.
+- Accessories carry a 1-year limited hardware warranty.
+
+2. Condition of returned devices
+
+- Include the original charger, cables and any accessories that came in the box.
+- The device must have no physical damage beyond normal signs of testing.
+- Original packaging is preferred but not required.
+
+3. Before you return a device
+
+- Back up your files. Zynsys can't recover data after a device is returned.
+- Sign out of all accounts and remove any device lock or password.
+- Reset the device to its factory settings.
+- Zynsys erases every returned device before it is resold or recycled.
+
+4. How to return a device
+
+Step 1. Contact Zynsys support with your order number and the device serial number.
+Step 2. Support sends a return number and a prepaid shipping label within 2 business
+days.
+Step 3. Write the return number on the outside of the box and ship the device within
+10 days of receiving the label.
+Step 4. Zynsys inspects the device within 5 business days of its arrival.
+
+5. Refunds
+
+- Approved refunds go to the original payment method within 7 business days of the
+  inspection.
+- A 10% fee is deducted if the original charger or cables are missing.
+- Shipping is free for returns made within the return period.
+
+6. Faulty devices
+
+- If a device arrives faulty, report it within 7 days of delivery. Zynsys replaces it
+  at no cost.
+- If a fault appears later, the warranty applies. Zynsys repairs the device, or
+  replaces it if it can't be repaired.
+
+7. What can't be returned
+
+- Devices with a removed or altered serial number.
+- Devices configured to order for a customer, unless they are faulty.
+- Software licenses that have been activated.
+
+8. What the warranty doesn't cover
+
+- Accidental damage, such as drops or spilled liquids.
+- Damage from repairs or changes not made by Zynsys.
+- Normal wear, including gradual loss of battery capacity.

@@ -28,13 +28,13 @@ cp .env.example .env
 
 Then set these values in `.env`:
 
-| Folder        | Variable                   | Value                                                                  |
-| ------------- | -------------------------- | ---------------------------------------------------------------------- |
-| Both          | `MODEL_DEPLOYMENT_NAME`    | Your deployment name, not the model name.                              |
-| `openai_sdk`  | `FOUNDRY_OPENAI_ENDPOINT`  | `https://<resource>.openai.azure.com/openai/v1/`                       |
-| `openai_sdk`  | `FOUNDRY_API_KEY`          | Optional. Without it, the script uses Entra ID.                        |
-| `foundry_sdk` | `FOUNDRY_PROJECT_ENDPOINT` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
-| `foundry_sdk` | `FOUNDRY_AGENT_NAME`       | A name for the agent it creates.                                       |
+| Folder        | Variable                | Value                                                                  |
+| ------------- | ----------------------- | ---------------------------------------------------------------------- |
+| Both          | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
+| `openai_sdk`  | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
+| `openai_sdk`  | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
+| `foundry_sdk` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+| `foundry_sdk` | `FOUNDRY_AGENT_NAME`    | A name for the agent it creates.                                       |
 
 Run `az login` unless you use an API key. See the
 [main README](../../README.md#prerequisites) for prerequisites and roles.

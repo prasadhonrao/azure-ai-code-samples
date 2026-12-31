@@ -23,11 +23,11 @@ cp .env.example .env
 
 Then set these values in `.env`:
 
-| Variable                   | Value                                                                     |
-| -------------------------- | ------------------------------------------------------------------------- |
-| `MODEL_DEPLOYMENT_NAME`    | Your deployment name, not the model name. Only `create_agent.py` uses it. |
-| `FOUNDRY_PROJECT_ENDPOINT` | `https://<resource>.services.ai.azure.com/api/projects/<project-name>`    |
-| `FOUNDRY_AGENT_NAME`       | The agent to create or call.                                              |
+| Variable                | Value                                                                     |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name. Only `create_agent.py` uses it. |
+| `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>`    |
+| `FOUNDRY_AGENT_NAME`    | The agent to create or call.                                              |
 
 Run `az login`. See the
 [main README](../../README.md#prerequisites) for prerequisites and roles.

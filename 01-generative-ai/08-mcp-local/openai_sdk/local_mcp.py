@@ -23,9 +23,9 @@ load_dotenv()
 logging.basicConfig()
 logging.getLogger("azure.identity").setLevel(logging.INFO)
 
-foundry_openai_endpoint = os.environ["FOUNDRY_OPENAI_ENDPOINT"]
+azure_openai_endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
-foundry_api_key = os.environ.get("FOUNDRY_API_KEY")
+api_key = os.environ.get("API_KEY")
 
 
 async def chat(client: AsyncOpenAI) -> None:
@@ -88,9 +88,9 @@ async def chat(client: AsyncOpenAI) -> None:
 
 
 async def main() -> None:
-    if foundry_api_key:
+    if api_key:
         print("Using API key authentication.")
-        async with AsyncOpenAI(base_url=foundry_openai_endpoint, api_key=foundry_api_key) as client:
+        async with AsyncOpenAI(base_url=azure_openai_endpoint, api_key=api_key) as client:
             try:
                 # List models so an invalid key fails before the chat starts.
                 await client.models.list()
@@ -108,7 +108,7 @@ async def main() -> None:
                 await token_provider()
             except ClientAuthenticationError:
                 raise SystemExit("Entra ID sign-in failed. Run 'az login' and try again.")
-            async with AsyncOpenAI(base_url=foundry_openai_endpoint, api_key=token_provider) as client:
+            async with AsyncOpenAI(base_url=azure_openai_endpoint, api_key=token_provider) as client:
                 await chat(client)
 
 

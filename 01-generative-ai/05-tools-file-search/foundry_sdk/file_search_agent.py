@@ -20,13 +20,13 @@ load_dotenv()
 logging.basicConfig()
 logging.getLogger("azure.identity").setLevel(logging.INFO)
 
-foundry_project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
+project_endpoint = os.environ["PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
 foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 
 # Create the AIProjectClient to interact with the Foundry project.
 project = AIProjectClient(
-    endpoint=foundry_project_endpoint,
+    endpoint=project_endpoint,
     credential=DefaultAzureCredential(),
     allow_preview=True,
 )
@@ -34,12 +34,13 @@ project = AIProjectClient(
 # Upload the policy files into a vector store.
 openai_client = project.get_openai_client()
 store = openai_client.vector_stores.create(name="zynsys-policies")
-files = [
-    openai_client.vector_stores.files.upload_and_poll(
+files = []
+for path in sorted((Path(__file__).parents[1] / "policies").iterdir()):
+    file = openai_client.vector_stores.files.upload_and_poll(
         vector_store_id=store.id, file=path
     )
-    for path in (Path(__file__).parents[1] / "policies").iterdir()
-]
+    files.append(file)
+    print(f"{path.name}: {file.status}")
 
 # Save an agent that searches that store.
 agent = project.agents.create_version(
