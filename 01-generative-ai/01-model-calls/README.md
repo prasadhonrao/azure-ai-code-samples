@@ -28,10 +28,10 @@ Then set the values in `.env` for the scripts you want to run:
 
 | Scripts               | Variable                | Value                                                                  |
 | --------------------- | ----------------------- | ---------------------------------------------------------------------- |
-| All                   | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
+| Project endpoint      | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
 | Azure OpenAI endpoint | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
 | Azure OpenAI endpoint | `API_KEY`               | Optional. Without it, the scripts use Entra ID.                        |
-| Project endpoint      | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+| All                   | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
 
 Run `az login`, unless you only run the Azure OpenAI endpoint scripts with an API key.
 See the [main README](../../README.md#prerequisites) for prerequisites and roles.
@@ -60,4 +60,4 @@ Try: _How do I connect to the company VPN?_ Type `exit` to quit.
 - `responses_project_endpoint.py` and `responses_foundry_sdk.py` send the same request.
   The Foundry SDK builds the project URL and handles sign-in for you.
 - If `API_KEY` is set, the scripts that use the Azure OpenAI endpoint always use it.
-  Comment it out to use Entra ID. The two project endpoint scripts always use Entra ID.
+  Leave it empty to use Entra ID. The two project endpoint scripts always use Entra ID.

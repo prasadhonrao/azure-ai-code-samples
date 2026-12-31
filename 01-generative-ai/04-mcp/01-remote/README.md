@@ -26,10 +26,10 @@ Then set the values in `.env` for the script you want to run:
 
 | Script                | Variable                | Value                                                                  |
 | --------------------- | ----------------------- | ---------------------------------------------------------------------- |
-| Both                  | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
+| `remote_mcp_agent.py` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
 | `remote_mcp_model.py` | `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com/openai/v1/`                       |
 | `remote_mcp_model.py` | `API_KEY`               | Optional. Without it, the script uses Entra ID.                        |
-| `remote_mcp_agent.py` | `PROJECT_ENDPOINT`      | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+| Both                  | `MODEL_DEPLOYMENT_NAME` | Your deployment name, not the model name.                              |
 | `remote_mcp_agent.py` | `FOUNDRY_AGENT_NAME`    | A name for the agent it creates.                                       |
 
 Run `az login`, unless you only run `remote_mcp_model.py` with an API key. See the

@@ -122,10 +122,10 @@ To choose, ask two questions:
 
    | Variable                | Used by                    | Value                                                                  |
    | ----------------------- | -------------------------- | ---------------------------------------------------------------------- |
-   | `MODEL_DEPLOYMENT_NAME` | All except `call_agent.py` | Your deployment name, not the model name.                              |
+   | `PROJECT_ENDPOINT`      | Scripts that call an agent | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
    | `AZURE_OPENAI_ENDPOINT` | Scripts that call a model  | `https://<resource>.openai.azure.com/openai/v1/`                       |
    | `API_KEY`               | Scripts that call a model  | Optional. See [Authentication](#authentication).                       |
-   | `PROJECT_ENDPOINT`      | Scripts that call an agent | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+   | `MODEL_DEPLOYMENT_NAME` | All except `call_agent.py` | Your deployment name, not the model name.                              |
    | `FOUNDRY_AGENT_NAME`    | Scripts that call an agent | The agent to create or call.                                           |
 
    `responses_project_endpoint.py` and `responses_foundry_sdk.py` call a model, but use
