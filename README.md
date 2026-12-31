@@ -14,7 +14,7 @@ Topics are grouped by AI-103 skill area and numbered in the order to follow them
 
 | Topic                                                                             | What you learn                                                   | OpenAI SDK                                                                                                                                                                                                                                          | Foundry SDK                                                                                                                                      |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [01-model-calls](01-generative-ai/01-model-calls/README.md)                       | Chat with a model, with the Responses and Chat Completions APIs. | [responses.py](01-generative-ai/01-model-calls/openai_sdk/responses.py), [responses_async.py](01-generative-ai/01-model-calls/openai_sdk/responses_async.py), [chat_completions.py](01-generative-ai/01-model-calls/openai_sdk/chat_completions.py) | [responses.py](01-generative-ai/01-model-calls/foundry_sdk/responses.py)                                                                         |
+| [01-model-calls](01-generative-ai/01-model-calls/README.md)                       | Chat with a model, with the Responses and Chat Completions APIs. | [responses.py](01-generative-ai/01-model-calls/openai_sdk/responses.py), [responses_async.py](01-generative-ai/01-model-calls/openai_sdk/responses_async.py), [chat_completions.py](01-generative-ai/01-model-calls/openai_sdk/chat_completions.py), [responses_project_endpoint.py](01-generative-ai/01-model-calls/openai_sdk/responses_project_endpoint.py) | [responses.py](01-generative-ai/01-model-calls/foundry_sdk/responses.py)                                                                         |
 | [02-agents](01-generative-ai/02-agents/README.md)                                 | Create an agent, then call it by name.                           |                                                                                                                                                                                                                                                     | [create_agent.py](01-generative-ai/02-agents/foundry_sdk/create_agent.py), [call_agent.py](01-generative-ai/02-agents/foundry_sdk/call_agent.py) |
 | [03-tools-code-interpreter](01-generative-ai/03-tools-code-interpreter/README.md) | Let the model write and run Python in a sandbox.                 | [code_interpreter.py](01-generative-ai/03-tools-code-interpreter/openai_sdk/code_interpreter.py)                                                                                                                                                    | [code_interpreter_agent.py](01-generative-ai/03-tools-code-interpreter/foundry_sdk/code_interpreter_agent.py)                                    |
 | [04-tools-web-search](01-generative-ai/04-tools-web-search/README.md)             | Answer from current web results, with citations.                 | [web_search.py](01-generative-ai/04-tools-web-search/openai_sdk/web_search.py)                                                                                                                                                                      | [web_search_agent.py](01-generative-ai/04-tools-web-search/foundry_sdk/web_search_agent.py)                                                      |
@@ -27,14 +27,21 @@ Topics are grouped by AI-103 skill area and numbered in the order to follow them
 
 Each topic has a folder for each way of connecting to Foundry:
 
-| Folder        | Connects to                                          | Use it to                                    |
-| ------------- | ---------------------------------------------------- | -------------------------------------------- |
-| `openai_sdk`  | The resource's OpenAI endpoint, with the OpenAI SDK  | Call a model directly.                       |
-| `foundry_sdk` | A Foundry project endpoint, with `azure-ai-projects` | Work with a project, including saved agents. |
+| Folder        | Endpoint              | Calls                                                      | Sign-in             | Choose it for                                                                          |
+| ------------- | --------------------- | ---------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------- |
+| `openai_sdk`  | Azure OpenAI endpoint | A model directly                                           | API key or Entra ID | OpenAI models with standard tools, and the best latency.                               |
+| `foundry_sdk` | Project endpoint      | A saved agent (a model directly in `01-model-calls` only) | Entra ID            | Saved agents, Foundry-specific tools, other Foundry models, or data kept in a project. |
 
-Each has its own `.env.example` and `requirements.txt`, listing only what its scripts
-need. Files that both use, such as sample documents, sit next to them in the topic
-folder.
+One script is an exception:
+[responses_project_endpoint.py](01-generative-ai/01-model-calls/openai_sdk/responses_project_endpoint.py)
+uses the OpenAI SDK with the project endpoint, and only Entra ID.
+
+For every combination of SDK, endpoint and sign-in, see
+[Which combinations work](#which-combinations-work).
+
+Each SDK folder has its own `.env.example` and `requirements.txt`, listing only what its
+scripts need. Files that both use, such as sample documents, sit next to them in the
+topic folder.
 
 The Foundry SDK creates its chat client with `get_openai_client()`, so those scripts
 also use OpenAI-style calls such as `responses.create`, but through your project.
@@ -67,6 +74,34 @@ guide for skills measured as of April 16, 2026.
 3. Put sample files, such as images or audio, in the topic folder.
 4. Add a README for the topic, then update the tables above.
 
+## Which combinations work
+
+Entra ID works for every combination that's possible. API keys work for calling models,
+but never for agents.
+
+| You call | Endpoint     | SDK         | API key | Entra ID | In this repository                    |
+| -------- | ------------ | ----------- | ------- | -------- | ------------------------------------- |
+| A model  | Azure OpenAI | OpenAI SDK  | Yes     | Yes      | `openai_sdk`                          |
+| A model  | Project      | Foundry SDK | See ¹   | Yes      | `foundry_sdk` in `01-model-calls`     |
+| A model  | Project      | OpenAI SDK  | See ¹   | Yes      | `responses_project_endpoint.py`       |
+| An agent | Project      | Foundry SDK | No      | Yes      | `foundry_sdk` in all the other topics |
+| An agent | Project      | OpenAI SDK  | No      | Yes      | Not used²                             |
+| An agent | Azure OpenAI | Either      | No      | No       | Not possible: agents are in a project |
+
+¹ Microsoft lists API keys as supported for model calls, but its project endpoint
+examples use Entra ID, so these samples do too. API keys aren't tested here.
+
+² You would have to build the agent's URL and headers yourself, which the Foundry SDK
+does for you.
+
+To choose, ask two questions:
+
+1. **Are you calling a model or an agent?** Agents need the project endpoint and
+   Entra ID, so use `foundry_sdk`.
+2. **If it's a model, do you need project features?** These include Foundry-specific
+   tools, other Foundry models, and data kept in a project. If so, use `foundry_sdk`.
+   If not, use `openai_sdk`.
+
 ## Prerequisites
 
 - A Microsoft Foundry resource with a deployed model that supports the
@@ -86,9 +121,9 @@ guide for skills measured as of April 16, 2026.
    | ----------------------- | ----------------------------------------- | ---------------------------------------------------------------------- |
    | `MODEL_DEPLOYMENT_NAME` | Both                                      | Your deployment name, not the model name.                              |
    | `AZURE_OPENAI_ENDPOINT` | `openai_sdk`                              | `https://<resource>.openai.azure.com/openai/v1/`                       |
-   | `PROJECT_ENDPOINT`      | `foundry_sdk`                             | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
+   | `PROJECT_ENDPOINT`      | `foundry_sdk`, and one `openai_sdk` script | `https://<resource>.services.ai.azure.com/api/projects/<project-name>` |
    | `FOUNDRY_AGENT_NAME`    | `foundry_sdk`, except `01-model-calls`    | The agent to create or call.                                           |
-   | `API_KEY`               | `openai_sdk`, and all of `01-model-calls` | Optional. See [Authentication](#authentication).                       |
+   | `API_KEY`               | `openai_sdk`                              | Optional. See [Authentication](#authentication).                       |
 
    `AZURE_OPENAI_ENDPOINT`, `PROJECT_ENDPOINT` and `API_KEY` match the labels in the
    Foundry portal: Azure OpenAI endpoint, Project endpoint and API key. Copy each value
@@ -101,15 +136,16 @@ guide for skills measured as of April 16, 2026.
    in the repository root instead. The agent samples then add versions to the same
    agent.
 
-2. Sign in with `az login`, unless you only run scripts that use your API key.
+2. Sign in with `az login`, unless you only run `openai_sdk` scripts with an API key.
 
 ## Authentication
 
-| Scripts                                                                      | With `API_KEY` set | Without it |
-| ---------------------------------------------------------------------------- | ------------------ | ---------- |
-| `openai_sdk`                                                                 | API key            | Entra ID   |
-| `foundry_sdk` in [01-model-calls](01-generative-ai/01-model-calls/README.md) | API key            | Entra ID   |
-| `foundry_sdk` in the other topics, which use agents                          | Entra ID           | Entra ID   |
+| Scripts       | With `API_KEY` set | Without it |
+| ------------- | ------------------ | ---------- |
+| `openai_sdk`  | API key            | Entra ID   |
+| `foundry_sdk` | Entra ID           | Entra ID   |
+
+`responses_project_endpoint.py` in `openai_sdk` also always uses Entra ID.
 
 The [Agents service doesn't support API keys](https://learn.microsoft.com/azure/foundry/concepts/authentication-authorization-foundry).
 Microsoft recommends Entra ID for production.

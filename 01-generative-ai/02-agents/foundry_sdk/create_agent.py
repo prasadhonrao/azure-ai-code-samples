@@ -5,7 +5,6 @@ Re-running with the same agent name creates a new version.
 Run: python 01-generative-ai/02-agents/foundry_sdk/create_agent.py
 """
 
-import logging
 import os
 
 from azure.ai.projects import AIProjectClient
@@ -14,10 +13,6 @@ from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
 load_dotenv()
-
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 project_endpoint = os.environ["PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]

@@ -3,48 +3,24 @@
 Run: python 01-generative-ai/01-model-calls/foundry_sdk/responses.py
 """
 
-import logging
 import os
 
 from azure.ai.projects import AIProjectClient
-from azure.core.exceptions import ClientAuthenticationError
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
-from openai import OpenAIError
 
 load_dotenv()
 
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
-
 project_endpoint = os.environ["PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
-api_key = os.environ.get("API_KEY")
 
 # Create the AIProjectClient to interact with the Foundry project.
-credential = DefaultAzureCredential()
 project = AIProjectClient(
     endpoint=project_endpoint,
-    credential=credential,
+    credential=DefaultAzureCredential(),
 )
-# The project supplies an authenticated OpenAI client.
+# The project supplies an OpenAI client, signed in with Entra ID.
 client = project.get_openai_client()
-if api_key:
-    print("Using API key authentication.")
-    client = client.with_options(api_key=api_key)
-    try:
-        # List models so an invalid key fails before the chat starts.
-        client.models.list()
-    except OpenAIError as error:
-        raise SystemExit(f"API key check failed: {error}")
-else:
-    print("Using Entra ID authentication.")
-    try:
-        # Fetch a token now so sign-in errors appear before the chat starts.
-        credential.get_token("https://ai.azure.com/.default")
-    except ClientAuthenticationError:
-        raise SystemExit("Entra ID sign-in failed. Run 'az login' and try again.")
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None

@@ -3,7 +3,6 @@
 Run: python 01-generative-ai/02-agents/foundry_sdk/call_agent.py
 """
 
-import logging
 import os
 
 from azure.ai.projects import AIProjectClient
@@ -11,10 +10,6 @@ from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
 load_dotenv()
-
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 project_endpoint = os.environ["PROJECT_ENDPOINT"]
 foundry_agent_name = os.environ["FOUNDRY_AGENT_NAME"]

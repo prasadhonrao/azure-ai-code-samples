@@ -7,7 +7,6 @@ Run, in two terminals:
 
 import asyncio
 import json
-import logging
 import os
 
 from azure.ai.projects.aio import AIProjectClient
@@ -18,10 +17,6 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 load_dotenv()
-
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 project_endpoint = os.environ["PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]

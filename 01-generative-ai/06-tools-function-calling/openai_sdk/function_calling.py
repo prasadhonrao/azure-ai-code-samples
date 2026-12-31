@@ -4,19 +4,13 @@ Run: python 01-generative-ai/06-tools-function-calling/openai_sdk/function_calli
 """
 
 import json
-import logging
 import os
 
-from azure.core.exceptions import ClientAuthenticationError
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
-from openai import OpenAI, OpenAIError
+from openai import OpenAI
 
 load_dotenv()
-
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 azure_openai_endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
@@ -45,25 +39,11 @@ tools = [
     }
 ]
 
-if api_key:
-    print("Using API key authentication.")
-    client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key)
-    try:
-        # List models so an invalid key fails before the chat starts.
-        client.models.list()
-    except OpenAIError as error:
-        raise SystemExit(f"API key check failed: {error}")
-else:
-    print("Using Entra ID authentication.")
-    token_provider = get_bearer_token_provider(
-        DefaultAzureCredential(), "https://ai.azure.com/.default"
-    )
-    try:
-        # Fetch a token now so sign-in errors appear before the chat starts.
-        token_provider()
-    except ClientAuthenticationError:
-        raise SystemExit("Entra ID sign-in failed. Run 'az login' and try again.")
-    client = OpenAI(base_url=azure_openai_endpoint, api_key=token_provider)
+# Use the API key if set, otherwise Entra ID.
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(), "https://ai.azure.com/.default"
+)
+client = OpenAI(base_url=azure_openai_endpoint, api_key=api_key or token_provider)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = None

@@ -5,7 +5,6 @@ Searches can incur charges and send data outside Azure's compliance boundary.
 Run: python 01-generative-ai/04-tools-web-search/foundry_sdk/web_search_agent.py
 """
 
-import logging
 import os
 
 from azure.ai.projects import AIProjectClient
@@ -14,10 +13,6 @@ from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
 load_dotenv()
-
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 project_endpoint = os.environ["PROJECT_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]

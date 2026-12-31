@@ -7,21 +7,15 @@ Run, in two terminals:
 
 import asyncio
 import json
-import logging
 import os
 
-from azure.core.exceptions import ClientAuthenticationError
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
-from openai import AsyncOpenAI, OpenAIError
+from openai import AsyncOpenAI
 
 load_dotenv()
-
-# Log which credential DefaultAzureCredential uses.
-logging.basicConfig()
-logging.getLogger("azure.identity").setLevel(logging.INFO)
 
 azure_openai_endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
 model_deployment_name = os.environ["MODEL_DEPLOYMENT_NAME"]
@@ -88,28 +82,15 @@ async def chat(client: AsyncOpenAI) -> None:
 
 
 async def main() -> None:
-    if api_key:
-        print("Using API key authentication.")
-        async with AsyncOpenAI(base_url=azure_openai_endpoint, api_key=api_key) as client:
-            try:
-                # List models so an invalid key fails before the chat starts.
-                await client.models.list()
-            except OpenAIError as error:
-                raise SystemExit(f"API key check failed: {error}")
+    async with DefaultAzureCredential() as credential:
+        # Use the API key if set, otherwise Entra ID.
+        token_provider = get_bearer_token_provider(
+            credential, "https://ai.azure.com/.default"
+        )
+        async with AsyncOpenAI(
+            base_url=azure_openai_endpoint, api_key=api_key or token_provider
+        ) as client:
             await chat(client)
-    else:
-        print("Using Entra ID authentication.")
-        async with DefaultAzureCredential() as credential:
-            token_provider = get_bearer_token_provider(
-                credential, "https://ai.azure.com/.default"
-            )
-            try:
-                # Fetch a token now so sign-in errors appear before the chat starts.
-                await token_provider()
-            except ClientAuthenticationError:
-                raise SystemExit("Entra ID sign-in failed. Run 'az login' and try again.")
-            async with AsyncOpenAI(base_url=azure_openai_endpoint, api_key=token_provider) as client:
-                await chat(client)
 
 
 asyncio.run(main())
