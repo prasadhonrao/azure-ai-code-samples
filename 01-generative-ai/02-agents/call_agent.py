@@ -21,8 +21,13 @@ project = AIProjectClient(
     credential=DefaultAzureCredential(),
     allow_preview=True,
 )
-# Point the client at the saved agent.
-client = project.get_openai_client(agent_name=foundry_agent_name)
+
+# Fails here, before the chat starts, if the agent doesn't exist.
+agent = project.agents.get(agent_name=foundry_agent_name)
+print(f"Connected to agent '{agent.name}'.")
+
+# get_openai_client doesn't validate that the agent exists.
+client = project.get_openai_client(agent_name=agent.name)
 
 # Chat until the user types 'exit'. The response ID carries the conversation.
 previous_response_id = omit
