@@ -12,6 +12,7 @@ Every script here calls a model directly, without an agent.
 | [responses.py](responses.py)                                   | OpenAI  | Azure OpenAI | A chat with the Responses API. The service keeps the conversation.                                       |
 | [responses_async.py](responses_async.py)                       | OpenAI  | Azure OpenAI | The same chat, async.                                                                                    |
 | [chat_completions.py](chat_completions.py)                     | OpenAI  | Azure OpenAI | The same chat with the Chat Completions API. The script keeps the conversation and resends it each time. |
+| [responses_image_input.py](responses_image_input.py)           | OpenAI  | Azure OpenAI | Multimodal input. Sends an image and asks the model to extract its text.                                 |
 | [responses_project_endpoint.py](responses_project_endpoint.py) | OpenAI  | Project      | The same chat as `responses.py`, through a Foundry project.                                              |
 | [responses_foundry_sdk.py](responses_foundry_sdk.py)           | Foundry | Project      | The same again, with the Foundry SDK doing the setup.                                                    |
 
@@ -46,6 +47,9 @@ python responses.py
 
 Try: _How do I connect to the company VPN?_ Type `exit` to quit.
 
+`responses_image_input.py` isn't a chat. It reads [images/roads.jpg](images/roads.jpg),
+prints the text it finds, and exits.
+
 ## Good to know
 
 - If you only need to chat with a model, use the Azure OpenAI endpoint. The project
@@ -57,6 +61,7 @@ Try: _How do I connect to the company VPN?_ Type `exit` to quit.
   fails. The other samples leave this out to stay short, so sign-in errors appear on
   the first request.
 - A wrong deployment name only fails on the first prompt.
+- `responses_image_input.py` needs a deployed model that accepts image input.
 - `responses_project_endpoint.py` and `responses_foundry_sdk.py` send the same request.
   The Foundry SDK builds the project URL and handles sign-in for you.
 - If `API_KEY` is set, the scripts that use the Azure OpenAI endpoint always use it.
